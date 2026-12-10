@@ -1,174 +1,239 @@
-# GatherGO Enterprise — Event & Venue Management Platform on AWS
+<div align="center">
 
-A full-stack, cloud-native **Event & Venue Management Platform** built with **Node.js**, **Express**, and **PostgreSQL**, architected for **AWS** using **EC2, EBS, VPC, RDS, S3, EFS, IAM, Nginx, and CloudFormation**.
+# 🏛️ GatherGO Enterprise — Event & Venue Management Platform on AWS
 
-> **Zero-config local fallback:** When AWS RDS, S3, or EFS are not configured, the server automatically falls back to in-memory data and local `storage/` directories so you can run and test the entire app locally in seconds.
+[![Live Demo](https://img.shields.io/badge/🌐_Live_Deployment-100.55.33.179-10B981?style=for-the-badge)](http://100.55.33.179/)
+[![AWS Cloud](https://img.shields.io/badge/AWS-EC2%20|%20RDS%20|%20S3%20|%20EFS%20|%20VPC-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white)](http://100.55.33.179/api/health)
+[![Node.js](https://img.shields.io/badge/Node.js-22_LTS-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16.3-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)](./Dockerfile)
+
+**An enterprise-grade, cloud-native Event & Venue Management Platform engineered on AWS.**  
+Featuring 16 luxury venues, instant bookings with automated PDF invoicing, RFP brief workflows, vendor marketplace, interactive floorplan saving, and live AWS infrastructure telemetry.
+
+🔗 **Live Application:** [http://100.55.33.179/](http://100.55.33.179/) &nbsp;|&nbsp; 🩺 **Live Health Endpoint:** [http://100.55.33.179/api/health](http://100.55.33.179/api/health)
+
+</div>
 
 ---
 
-## Architecture
+## 📋 Table of Contents
+- [🎯 Project Overview & Requirements](#-project-overview--requirements)
+- [🗺️ Development & Deployment Phases](#️-development--deployment-phases)
+- [🏗️ AWS Cloud Architecture](#️-aws-cloud-architecture)
+- [🔄 End-to-End Application Flows](#-end-to-end-application-flows)
+- [👥 Users, Roles & Permissions (RBAC)](#-users-roles--permissions-rbac)
+- [✨ Core Features](#-core-features)
+- [🗄️ Database Schema](#️-database-schema)
+- [🚀 Quick Start & AWS Deployment](#-quick-start--aws-deployment)
+- [🔌 API Reference](#-api-reference)
 
-```text
-                          Internet
-                             │
-                             ▼ (HTTP :80)
-┌────────────────────────────────────────────────────────────────────┐
-│ AWS VPC (10.0.0.0/16)                                              │
-│                                                                    │
-│  Public Subnet (10.0.1.0/24)                                       │
-│  ├── Internet Gateway (IGW)                                        │
-│  └── EC2 Instance (Ubuntu 24.04 LTS, 30 GB gp3 EBS)                │
-│      ├── Nginx Reverse Proxy (:80 ──▶ :3000)                       │
-│      ├── Node.js 22 + Express API (PM2)                            │
-│      └── IAM Instance Profile (S3 + EFS Access, no static keys)    │
-│                                                                    │
-│  Private Subnets (10.0.10.0/24 & 10.0.20.0/24)                     │
-│  ├── Amazon RDS PostgreSQL 16.3 (db.t4g.micro, 20 GB gp3)          │
-│  └── Amazon EFS (NFSv4 mounted at /mnt/gathergo-efs)               │
-│                                                                    │
-│  Global Object Storage                                             │
-│  └── Amazon S3 (AES-256 encrypted bucket for media & documents)    │
-└────────────────────────────────────────────────────────────────────┘
+---
+
+## 🎯 Project Overview & Requirements
+
+**GatherGO Enterprise** solves end-to-end corporate summit, luxury wedding, and gala event planning—connecting event organizers with premier venues and verified vendors while persisting critical assets across AWS managed services.
+
+### Functional & Non-Functional Requirements
+| Category | Requirement | Implementation |
+| :--- | :--- | :--- |
+| **Compute & Proxy** | High-availability web & API hosting | Ubuntu 24.04 EC2 (`gp3` EBS) + Nginx `:80` → Node.js `:3000` managed by PM2 |
+| **Relational Data** | ACID-compliant storage for users, venues, bookings & invoices | Amazon RDS (PostgreSQL 16.3) in private subnets with SSL |
+| **Object Storage** | Durable media storage for venue images, RFP briefs & review photos | Amazon S3 with AES-256 server-side encryption |
+| **Shared Filesystem** | Persistent file storage for generated PDFs & DB backups | Amazon EFS (NFSv4) mounted at `/mnt/gathergo-efs` |
+| **Security & Access** | Zero hardcoded AWS credentials + role-based API protection | IAM Instance Profile (`EC2InstanceRole`), `bcryptjs` hashing, JWT RBAC |
+| **Resilience** | Local development & zero-downtime fallback | Automatic in-memory & local `storage/` fallback if AWS services are offline |
+
+---
+
+## 🗺️ Development & Deployment Phases
+
+### 🧱 Phase 1 — Core Platform & Frontend Experience
+- Built responsive UI (`index.html`, `style.css`, `script.js`) for browsing **16 curated luxury venues** across Mumbai, Goa, Udaipur, Delhi, Pune, Bangalore, Alleppey, Jaipur, Hyderabad, Chennai, and Agra.
+- Implemented Express REST API (`src/server.js`) with **JWT authentication** (`POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/google`) and `bcryptjs` password hashing.
+- Added instant booking calculations (base price, platform fee, taxes, and add-ons).
+
+### 🗄️ Phase 2 — PostgreSQL Persistence & Relational Schema
+- Designed normalized **8-table PostgreSQL schema** (`database/schema.sql`) covering `users`, `venues`, `bookings`, `invoices`, `rfp_inquiries`, `reviews`, `vendors`, and `floorplans` with performance indexes.
+- Built automated schema & seed runner (`database/initDb.js`, `database/seed.sql`) and graceful in-memory fallback (`src/config/db.js`).
+
+### 📦 Phase 3 — AWS Storage Integrations & PDF Engine
+- Integrated **Amazon S3** (`@aws-sdk/client-s3` in `src/config/s3.js`) with `multer` memory uploads (15 MB limit) for venue photos, RFP briefs, vendor portfolios, and event review photos.
+- Integrated **Amazon EFS** (`src/config/efs.js`) for shared `invoices/`, `reports/`, and `backups/` directories.
+- Built automated **PDF Invoice & Budget Report Generator** (`src/utils/pdfGenerator.js` using `pdfkit`).
+
+### ☁️ Phase 4 — Infrastructure as Code (IaC) & Containerization
+- Authored 1-click **AWS CloudFormation** template (`deploy/cloudformation.yml`) provisioning VPC, public/private multi-AZ subnets, IGW, Security Groups, RDS PostgreSQL, S3, EFS, IAM Role, and EC2 bootstrap.
+- Added **AWS CLI automation** (`deploy/provision-aws.sh`), EC2 `user-data.sh`, Nginx reverse proxy config (`nginx/gathergo.conf`), and multi-stage **Docker** support (`Dockerfile`).
+
+### 🚀 Phase 5 — Production AWS Deployment (Live)
+- Provisioned full stack in **`us-east-1`** via CloudFormation (`GatherGO-Enterprise`).
+- Cloned repository to EC2 (`/var/www/gathergo`), configured production `.env` pointing to RDS, S3, and `/mnt/gathergo-efs`, initialized RDS tables (`npm run db:init`), and launched via **PM2** behind **Nginx**.
+- Verified live production deployment at **[http://100.55.33.179/](http://100.55.33.179/)**.
+
+---
+
+## 🏗️ AWS Cloud Architecture
+
+```mermaid
+flowchart TB
+    User(["👤 Event Organizer / Admin<br/>Browser / API Client"])
+    
+    subgraph AWS["☁️ AWS Cloud (us-east-1)"]
+        subgraph VPC["🌐 VPC (10.0.0.0/16)"]
+            IGW["🚪 Internet Gateway"]
+            
+            subgraph PubSub["🟢 Public Subnet (10.0.1.0/24)"]
+                subgraph EC2["🖥️ EC2 Instance (Ubuntu 24.04 + 30GB gp3 EBS)"]
+                    Nginx["🔀 Nginx Reverse Proxy (:80)"]
+                    Node["⚙️ Node.js 22 + Express (:3000, PM2)"]
+                    IAM["🔑 IAM Instance Profile<br/>(S3 + EFS Permissions)"]
+                end
+            end
+            
+            subgraph PrivSub["🔒 Private Subnets (10.0.10.0/24 & 10.0.20.0/24)"]
+                RDS[("🐘 Amazon RDS<br/>PostgreSQL 16.3<br/>db.t4g.micro")]
+                EFS[("📂 Amazon EFS<br/>NFSv4 /mnt/gathergo-efs<br/>Invoices, Reports, Backups")]
+            end
+        end
+        
+        S3[("🪣 Amazon S3<br/>AES-256 Encrypted<br/>Venue Images, RFPs, Photos")]
+    end
+
+    User -->|HTTP :80| IGW
+    IGW --> Nginx
+    Nginx -->|Proxy /api/*| Node
+    Node -->|Port 5432 SSL| RDS
+    Node -->|NFS Port 2049| EFS
+    Node -->|HTTPS AWS SDK v3| S3
+    IAM -.->|Assumes Role| Node
 ```
 
 ---
 
-## Features
+## 🔄 End-to-End Application Flows
 
-- **Authentication & RBAC:** JWT-based registration, login, Google OAuth endpoint, and admin role protection (`bcryptjs` + `jsonwebtoken`).
-- **Venue Management:** Browse, filter, create, update, and delete venues with S3-backed image uploads.
-- **Bookings & PDF Invoices:** Book venues and automatically generate downloadable PDF invoices via `pdfkit`, persisted to **Amazon EFS**.
-- **RFPs, Reviews & Vendors:** Submit event briefs (document upload to S3), post venue reviews with event photos, and manage vendor portfolios.
-- **Floorplans & Budget Export:** Save event floorplans and export budget reports.
-- **Admin & Cloud Monitoring:** Live `/api/health` and `/api/admin/cloud-metrics` endpoints reporting real-time status for EC2, EBS, RDS, S3, and EFS, plus on-demand database backups to EFS.
+### 1. Booking & Automated PDF Invoice Flow
+```mermaid
+sequenceDiagram
+    actor User as 👤 Organizer
+    participant Nginx as 🔀 Nginx (:80)
+    participant API as ⚙️ Express API
+    participant RDS as 🐘 Amazon RDS
+    participant PDF as 📄 PDFKit Engine
+    participant EFS as 📂 Amazon EFS
 
----
+    User->>Nginx: POST /api/bookings (JWT + Venue + Date + Add-ons)
+    Nginx->>API: Forward request to :3000
+    API->>API: Verify JWT & calculate total + fees + tax
+    API->>RDS: INSERT INTO bookings & invoices
+    API->>PDF: generateInvoicePdf(invoiceData)
+    PDF->>EFS: Write PDF to /mnt/gathergo-efs/invoices/
+    API-->>User: 201 Created (Booking + Invoice # + Download URL)
+```
 
-## Tech Stack
+### 2. RFP & Media Upload Flow (S3)
+```mermaid
+sequenceDiagram
+    actor User as 👤 Organizer / Admin
+    participant API as ⚙️ Express + Multer
+    participant S3 as 🪣 Amazon S3
+    participant RDS as 🐘 Amazon RDS
 
-| Layer | Technology |
-| :--- | :--- |
-| **Runtime & Backend** | Node.js 22 LTS, Express 4 |
-| **Database** | Amazon RDS (PostgreSQL 16.3) via `pg` |
-| **Object Storage** | Amazon S3 (`@aws-sdk/client-s3`) |
-| **Shared File System** | Amazon EFS (NFSv4) for PDFs, reports & backups |
-| **Reverse Proxy & Process** | Nginx, PM2 |
-| **Infrastructure as Code** | AWS CloudFormation (`deploy/cloudformation.yml`), AWS CLI (`deploy/provision-aws.sh`) |
-| **Containerization** | Docker (`Dockerfile` on `node:22-alpine`) |
-
----
-
-## Project Structure
-
-```text
-.
-├── database/
-│   ├── initDb.js             # Database schema & seed runner
-│   ├── schema.sql            # PostgreSQL table definitions
-│   └── seed.sql              # Initial sample data
-├── deploy/
-│   ├── cloudformation.yml    # 1-Click AWS VPC, EC2, RDS, S3, EFS & IAM stack
-│   ├── provision-aws.sh      # Automated AWS CLI provisioning script
-│   ├── user-data.sh          # EC2 Ubuntu bootstrap (Node 22, PM2, Nginx, EFS)
-│   ├── iam-policy.json       # Least-privilege IAM policy for S3 & EFS
-│   └── DEPLOYMENT_GUIDE.md   # Detailed AWS deployment walkthrough
-├── nginx/
-│   └── gathergo.conf         # Nginx reverse proxy configuration
-├── src/
-│   ├── config/
-│   │   ├── db.js             # RDS PostgreSQL pool + memory fallback
-│   │   ├── efs.js            # EFS mount detection + local storage fallback
-│   │   └── s3.js             # S3 upload helper + local fallback
-│   ├── utils/
-│   │   └── pdfGenerator.js   # PDF invoice & report generator (pdfkit)
-│   └── server.js             # Express API & static frontend server
-├── Dockerfile                # Production multi-stage container build
-├── .env.example              # Environment variable template
-├── package.json
-├── index.html
-├── script.js
-└── style.css
+    User->>API: POST /api/rfp (Form + Brief PDF/DOCX <= 15MB)
+    API->>S3: PutObjectCommand (AES-256 Encrypted)
+    S3-->>API: Return S3 Object URL
+    API->>RDS: INSERT INTO rfp_inquiries (brief_attachment_url)
+    API-->>User: 201 Created (RFP Submitted)
 ```
 
 ---
 
-## Quick Start (Local Development)
+## 👥 Users, Roles & Permissions (RBAC)
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/thanujkrishna28/AWS-Project.git
-   cd AWS-Project
-   ```
+Access control is enforced via JWT middleware (`authenticateToken` & `requireAdmin`) in `src/server.js`:
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
+| Role | Who They Are | Permissions & Capabilities |
+| :--- | :--- | :--- |
+| **🌐 Guest (`Public`)** | Unauthenticated visitors | • Browse all 16 venues & filter by city/type/price<br>• View venue reviews & vendor marketplace<br>• Check `/api/health` status<br>• Register or Sign In |
+| **👤 Organizer (`user`)** | Authenticated event planners & clients | • All Guest permissions<br>• Book venues & download PDF invoices<br>• Submit custom **RFPs** with S3 brief attachments<br>• Post verified venue reviews with event photos<br>• Save & load event **Floorplans** and export **Budget Reports** |
+| **🛡️ Enterprise Admin (`admin`)** | Platform & cloud administrators | • All Organizer permissions<br>• Create, update & delete **Venues** and **Vendors** (with S3 uploads)<br>• Manage & approve/decline all **Bookings** and **RFPs**<br>• View live **AWS Cloud Metrics** (`/api/admin/cloud-metrics`)<br>• Trigger & download **RDS Database Backups** to EFS |
 
-3. **Run the server**
-   ```bash
-   npm run dev
-   ```
-   Open `http://localhost:3000` in your browser.
-   *(No `.env` or database setup is required for local testing—the app automatically uses its built-in memory and local storage fallbacks.)*
+### 🧪 Seeded Demo Accounts (`database/seed.sql`)
+| Role | Email | Password |
+| :--- | :--- | :--- |
+| **🛡️ Admin** | `admin@gathergo.com` | `Admin@123` |
+| **👤 Organizer** | `demo@gathergo.com` | `User@123` |
 
 ---
 
-## Deploy to AWS (CloudFormation — Recommended)
+## ✨ Core Features
 
-### 1. Provision AWS Infrastructure
-1. Open **AWS Console → CloudFormation** in **`us-east-1` (N. Virginia)**.
-2. Click **Create stack → With new resources (standard)** and upload `deploy/cloudformation.yml`.
-3. Set `DbPassword` (min 8 characters) and `InstanceType` (`t3.small` or `t3.micro`).
-4. On Step 3, check **I acknowledge that AWS CloudFormation might create IAM resources**, then click **Submit**.
-5. Wait for **`CREATE_COMPLETE`**, then copy `PublicIP`, `RDSEndpoint`, and `S3Bucket` from the **Outputs** tab.
+- 🏰 **16 Curated Premier Venues:** Luxury hotels, heritage palaces, beach resorts, and corporate convention halls across India.
+- 💳 **Smart Booking & PDF Invoicing:** Instant booking confirmation with itemized platform fees, taxes, and downloadable `pdfkit` invoices stored on **EFS**.
+- 📝 **Enterprise RFP Workflow:** Submit custom event proposals (Corporate Summit, Luxury Wedding, Gala Dinner, Product Launch) with floorplan layout preferences and **S3-hosted brief documents**.
+- ⭐ **Verified Reviews & Event Showcase:** Star ratings and real event photo uploads stored in **S3**.
+- 🤝 **Vendor Marketplace:** Verified partners across Mixology, Media & Drone, Staging & AV, Decor, and Security.
+- 📐 **Floorplan & Budget Tools:** Save custom seating layouts and export budget summaries.
+- 📊 **AWS Cloud Ops Dashboard (`/admin`):** Real-time health & telemetry for EC2, EBS, RDS, S3, and EFS, plus 1-click database backups.
 
-### 2. Deploy the Application on EC2
-Connect to your instance using **EC2 Console → Instances → Connect → EC2 Instance Connect**, then run:
+---
 
+## 🗄️ Database Schema
+
+```mermaid
+erDiagram
+    USERS ||--o{ BOOKINGS : places
+    USERS ||--o{ INVOICES : receives
+    USERS ||--o{ RFP_INQUIRIES : submits
+    USERS ||--o{ REVIEWS : writes
+    USERS ||--o{ FLOORPLANS : designs
+    VENUES ||--o{ BOOKINGS : hosts
+    VENUES ||--o{ RFP_INQUIRIES : targeted_by
+    VENUES ||--o{ REVIEWS : rated_in
+    BOOKINGS ||--|| INVOICES : generates
+```
+
+| Table | Purpose | Storage Backing |
+| :--- | :--- | :--- |
+| `users` | Accounts, bcrypt password hashes & RBAC roles | Amazon RDS |
+| `venues` | 16 properties, pricing, capacity, amenities & S3 images | RDS + S3 |
+| `bookings` | Reservations, check-in dates, add-ons & status | Amazon RDS |
+| `invoices` | Tax breakdown & invoice numbers linked to PDFs | RDS + EFS |
+| `rfp_inquiries` | Custom event quotes & S3-hosted brief files | RDS + S3 |
+| `reviews` | Ratings & event photos | RDS + S3 |
+| `vendors` | Event service partners & portfolio media | RDS + S3 |
+| `floorplans` | Saved seating & event layouts | Amazon RDS |
+
+---
+
+## 🚀 Quick Start & AWS Deployment
+
+### 💻 Run Locally (Zero AWS Setup Needed)
 ```bash
-cd /var/www/gathergo
-git clone https://github.com/thanujkrishna28/AWS-Project.git .
-npm install --omit=dev
+git clone https://github.com/thanujkrishna28/AWS-Project.git
+cd AWS-Project
+npm install
+npm run dev
 ```
+Open `http://localhost:3000` — the app automatically uses local memory & `storage/` fallbacks.
 
-Create your production `.env` file:
-```bash
-cp .env.example .env
-nano .env
-```
+### ☁️ Deploy on AWS via CloudFormation (1-Click Infra)
+1. Open **AWS Console → CloudFormation** (`us-east-1`).
+2. Upload [`deploy/cloudformation.yml`](./deploy/cloudformation.yml), set `DbPassword`, and acknowledge IAM resource creation.
+3. Connect to the provisioned EC2 instance via **EC2 Instance Connect** and run:
+   ```bash
+   cd /var/www/gathergo
+   git clone https://github.com/thanujkrishna28/AWS-Project.git .
+   npm install --omit=dev
+   cp .env.example .env   # Fill in RDSEndpoint & S3Bucket from CloudFormation Outputs
+   npm run db:init
+   pm2 start src/server.js --name gathergo
+   pm2 save
+   ```
+4. Access your live site at `http://<EC2-Public-IP>/` (Current live instance: **[http://100.55.33.179/](http://100.55.33.179/)**).
 
-Update `.env` with your CloudFormation Outputs:
-```env
-PORT=3000
-NODE_ENV=production
-JWT_SECRET=change_this_to_a_long_random_secret
-
-DB_HOST=<RDSEndpoint>
-DB_PORT=5432
-DB_NAME=gathergo
-DB_USER=postgres
-DB_PASSWORD=<YourDbPassword>
-DB_SSL=true
-
-AWS_REGION=us-east-1
-S3_BUCKET_NAME=<S3Bucket>
-EFS_MOUNT_PATH=/mnt/gathergo-efs
-```
-
-Initialize RDS tables and start the server with PM2:
-```bash
-npm run db:init
-pm2 start src/server.js --name gathergo
-pm2 save
-```
-
-Visit `http://<PublicIP>` and check `http://<PublicIP>/api/health` to verify all AWS services are active.
-
----
-
-## Deploy with Docker
-
+### 🐳 Run with Docker
 ```bash
 docker build -t gathergo-enterprise .
 docker run -d -p 3000:3000 --env-file .env --name gathergo gathergo-enterprise
@@ -176,40 +241,29 @@ docker run -d -p 3000:3000 --env-file .env --name gathergo gathergo-enterprise
 
 ---
 
-## Key API Endpoints
+## 🔌 API Reference
 
-| Method | Endpoint | Auth | Description |
+| Method | Endpoint | Access | Description |
 | :--- | :--- | :--- | :--- |
-| `GET` | `/api/health` | Public | ALB/service health & AWS connectivity status |
-| `POST` | `/api/auth/register` | Public | Register a new user |
-| `POST` | `/api/auth/login` | Public | Login & receive JWT token |
-| `GET` | `/api/venues` | Public | List available venues |
-| `POST` | `/api/venues` | Admin | Create venue with S3 image upload |
-| `GET` | `/api/bookings` | User | Get current user's bookings |
-| `POST` | `/api/bookings` | User | Create booking & generate PDF invoice |
-| `GET` | `/api/invoices` | User | List generated invoices |
-| `POST` | `/api/rfp` | User | Submit RFP with brief document upload |
-| `GET` / `POST` | `/api/reviews` | Public / User | View or post venue reviews with photos |
-| `GET` / `POST` | `/api/vendors` | Public / Admin | List or add event vendors |
-| `GET` / `POST` | `/api/floorplans` | User | Load or save event floorplans |
-| `GET` | `/api/admin/cloud-metrics` | Admin | Live AWS service metrics |
-| `POST` | `/api/admin/backup-db` | Admin | Trigger database backup to EFS |
+| `GET` | `/api/health` | 🌐 Public | Live EC2, EBS, RDS, S3 & EFS status |
+| `POST` | `/api/auth/register` | 🌐 Public | Register a new organizer account |
+| `POST` | `/api/auth/login` | 🌐 Public | Authenticate & receive JWT |
+| `GET` | `/api/venues` | 🌐 Public | Fetch all venues |
+| `POST` / `PUT` / `DELETE` | `/api/venues` | 🛡️ Admin | Manage venues & S3 images |
+| `GET` / `POST` | `/api/bookings` | 👤 User | View or create venue bookings |
+| `GET` | `/api/invoices` | 👤 User | List invoices & download EFS PDFs |
+| `GET` / `POST` | `/api/rfp` | 👤 User | Submit & track custom event RFPs |
+| `GET` / `POST` | `/api/reviews` | 🌐 / 👤 | Read or submit reviews with S3 photos |
+| `GET` / `POST` | `/api/vendors` | 🌐 / 🛡️ | Browse or add verified vendors |
+| `GET` / `POST` | `/api/floorplans` | 👤 User | Save & load seating floorplans |
+| `POST` | `/api/budget/export` | 👤 User | Export event budget report |
+| `GET` | `/api/admin/cloud-metrics` | 🛡️ Admin | Live AWS infrastructure telemetry |
+| `POST` | `/api/admin/backup-db` | 🛡️ Admin | Create RDS backup on Amazon EFS |
 
 ---
 
-## Environment Variables
+<div align="center">
 
-| Variable | Required | Description |
-| :--- | :--- | :--- |
-| `PORT` | No | Server port (default: `3000`) |
-| `NODE_ENV` | No | `production` or `development` |
-| `JWT_SECRET` | Yes (Prod) | Secret key for signing JWT tokens |
-| `DB_HOST` | For RDS | Amazon RDS PostgreSQL endpoint |
-| `DB_PORT` | For RDS | PostgreSQL port (default: `5432`) |
-| `DB_NAME` | For RDS | Database name (`gathergo`) |
-| `DB_USER` | For RDS | Database username (`postgres`) |
-| `DB_PASSWORD` | For RDS | Database password |
-| `DB_SSL` | For RDS | Enable SSL (`true` for AWS RDS) |
-| `AWS_REGION` | For S3 | AWS region (e.g. `us-east-1`) |
-| `S3_BUCKET_NAME` | For S3 | Target S3 bucket name |
-| `EFS_MOUNT_PATH` | For EFS | Mounted EFS path (default: `/mnt/gathergo-efs`) |
+Built with ☁️ on **Amazon Web Services** · Live at **[http://100.55.33.179/](http://100.55.33.179/)**
+
+</div>
