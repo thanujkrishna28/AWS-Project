@@ -1,0 +1,2225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="GatherGO - Discover and book premium venues and event services effortlessly." />
+  <title>GatherGO - The Ultimate Premium Event Booking Platform</title>
+  
+  <!-- Premium Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  
+  <!-- App Navbar -->
+  <nav id="navbar" class="enterprise-nav" style="display: none;">
+      <div class="nav-container">
+        <!-- Left: Brand Logo -->
+        <div class="nav-left">
+          <a href="#" onclick="navigate('home')" class="nav-brand">
+            <div class="brand-icon">
+              <i class="fa-solid fa-gem"></i>
+            </div>
+            <div class="brand-text">
+              <span class="brand-name">Gather<span>GO</span></span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Center: Primary Links & Services Dropdown -->
+        <div class="nav-center" id="navCenterLinks">
+          <a href="#" onclick="navigate('home')" class="nav-item active" data-page="home">
+            <i class="fa-solid fa-compass"></i>
+            <span>Dashboard</span>
+          </a>
+          <a href="#" onclick="navigate('hotels')" class="nav-item" data-page="hotels">
+            <i class="fa-solid fa-hotel"></i>
+            <span>Venues</span>
+          </a>
+
+          <!-- Services Dropdown -->
+          <div class="nav-dropdown" id="navSolutionsDropdown">
+            <button type="button" class="nav-item dropdown-toggle" onclick="toggleNavDropdown('navSolutionsMenu', event)">
+              <i class="fa-solid fa-layer-group"></i>
+              <span>Services</span>
+              <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+            </button>
+            <div class="dropdown-menu" id="navSolutionsMenu">
+              <a href="#" onclick="navigate('floorplanner'); closeNavDropdowns()" class="dropdown-link" data-page="floorplanner">
+                <div class="drop-icon" style="background:#e0f2fe; color:#0284c7;"><i class="fa-solid fa-shapes"></i></div>
+                <div>
+                  <strong>Floor Plan Architect</strong>
+                  <p>2D layout canvas & seating plans</p>
+                </div>
+              </a>
+              <a href="#" onclick="navigate('vendors'); closeNavDropdowns()" class="dropdown-link" data-page="vendors">
+                <div class="drop-icon" style="background:#fef3c7; color:#d97706;"><i class="fa-solid fa-store"></i></div>
+                <div>
+                  <strong>Vendor Marketplace</strong>
+                  <p>Concierge, staging, AV & catering</p>
+                </div>
+              </a>
+              <a href="#" onclick="navigate('budget'); closeNavDropdowns()" class="dropdown-link" data-page="budget">
+                <div class="drop-icon" style="background:#fce7f3; color:#db2777;"><i class="fa-solid fa-calculator"></i></div>
+                <div>
+                  <strong>Budget Modeling</strong>
+                  <p>Cost planner & CSV report exports</p>
+                </div>
+              </a>
+              <a href="#" onclick="navigate('rfp'); closeNavDropdowns()" class="dropdown-link" data-page="rfp">
+                <div class="drop-icon" style="background:#ede9fe; color:#7c3aed;"><i class="fa-solid fa-file-contract"></i></div>
+                <div>
+                  <strong>Custom RFP</strong>
+                  <p>Client proposals & statement of work</p>
+                </div>
+              </a>
+              <a href="#" onclick="navigate('invoices'); closeNavDropdowns()" class="dropdown-link" data-page="invoices">
+                <div class="drop-icon" style="background:#dcfce7; color:#16a34a;"><i class="fa-solid fa-file-invoice"></i></div>
+                <div>
+                  <strong>Tax Invoices</strong>
+                  <p>Download automated PDF invoices</p>
+                </div>
+              </a>
+              <a href="#" onclick="navigate('reviews'); closeNavDropdowns()" class="dropdown-link" data-page="reviews">
+                <div class="drop-icon" style="background:#ffedd5; color:#ea580c;"><i class="fa-solid fa-star"></i></div>
+                <div>
+                  <strong>Client Reviews</strong>
+                  <p>Verified testimonials & event photos</p>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <a href="#" onclick="navigate('admin')" class="nav-item admin-nav-item" data-page="admin" id="adminNavLink" style="display:none;">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Admin</span>
+          </a>
+        </div>
+
+        <!-- Right: User Menu -->
+        <div class="nav-right">
+        <!-- Direct Admin Portal Switcher -->
+        <button type="button" class="nav-admin-btn" onclick="navigate('admin-login')" title="Open Dedicated Admin Console">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>Admin Portal</span>
+        </button>
+
+          <!-- User Profile Dropdown -->
+          <div class="nav-dropdown" id="navUserDropdown">
+            <button type="button" class="user-pill-btn" onclick="toggleNavDropdown('navUserMenu', event)">
+              <div class="user-avatar-circle" id="navUserAvatar">U</div>
+              <span class="user-pill-name" id="navUserName">Account</span>
+              <i class="fa-solid fa-chevron-down" style="font-size:11px; color:#94a3b8;"></i>
+            </button>
+            <div class="dropdown-menu dropdown-right" id="navUserMenu">
+              <div class="user-dropdown-header">
+                <strong id="dropdownUserFullName">User</strong>
+                <span id="dropdownUserEmail">user@gathergo.com</span>
+              </div>
+              <div class="dropdown-divider"></div>
+            <a href="#" onclick="navigate('admin-login'); closeNavDropdowns(); return false;" class="dropdown-link-simple" style="color:#f43f5e; font-weight:700;">
+              <i class="fa-solid fa-shield-halved" style="color:#f43f5e;"></i>
+              <span>Admin Console</span>
+            </a>
+              <a href="#" onclick="navigate('profile'); closeNavDropdowns()" class="dropdown-link-simple">
+                <i class="fa-solid fa-calendar-check"></i> My Reservations
+              </a>
+              <div class="dropdown-divider"></div>
+              <a href="#" onclick="logout(); closeNavDropdowns()" class="dropdown-link-simple text-danger">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out
+              </a>
+            </div>
+          </div>
+
+          <!-- Mobile Menu Toggle Button -->
+          <button type="button" class="mobile-toggle-btn" onclick="toggleMobileNav()">
+            <i class="fa-solid fa-bars" id="mobileNavIcon"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Nav Drawer -->
+      <div class="mobile-nav-drawer" id="mobileNavDrawer" style="display:none;">
+        <a href="#" onclick="navigate('home'); toggleMobileNav()" class="mobile-nav-item"><i class="fa-solid fa-compass"></i> Dashboard</a>
+        <a href="#" onclick="navigate('hotels'); toggleMobileNav()" class="mobile-nav-item"><i class="fa-solid fa-hotel"></i> Venues</a>
+        <a href="#" onclick="navigate('floorplanner'); toggleMobileNav()" class="mobile-nav-item"><i class="fa-solid fa-shapes"></i> Floor Plan</a>
+        <a href="#" onclick="navigate('vendors'); toggleMobileNav()" class="mobile-nav-item"><i class="fa-solid fa-store"></i> Vendors</a>
+        <a href="#" onclick="navigate('budget'); toggleMobileNav()" class="mobile-nav-item"><i class="fa-solid fa-calculator"></i> Budget</a>
+        <a href="#" onclick="navigate('rfp'); toggleMobileNav()" class="mobile-nav-item"><i class="fa-solid fa-file-contract"></i> Custom RFP</a>
+        <a href="#" onclick="navigate('invoices'); toggleMobileNav()" class="mobile-nav-item"><i class="fa-solid fa-file-invoice"></i> Invoices</a>
+        <a href="#" onclick="navigate('reviews'); toggleMobileNav()" class="mobile-nav-item"><i class="fa-solid fa-star"></i> Reviews</a>
+        <a href="#" onclick="navigate('admin'); toggleMobileNav()" class="mobile-nav-item admin-nav-item" id="mobileAdminNavLink" style="display:none;"><i class="fa-solid fa-shield-halved"></i> Admin Portal</a>
+        <a href="#" onclick="navigate('profile'); toggleMobileNav()" class="mobile-nav-item"><i class="fa-solid fa-user"></i> My Profile</a>
+        <button onclick="logout()" class="mobile-nav-item text-danger" style="width:100%; text-align:left; background:none; border:none; padding:12px 16px;"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out</button>
+      </div>
+    </nav>
+
+  <!-- Main Application Container -->
+  <main id="app-container">
+
+    <!-- ========================================== -->
+    <!-- 1. AUTHENTICATION PAGE                     -->
+    <!-- ========================================== -->
+    <section id="view-auth" class="view-section active">
+        <div class="auth-page">
+          <!-- Loading Overlay -->
+          <div id="auth-loading" class="auth-loading-overlay" style="display:none;">
+            <div class="loading-content">
+              <div class="auth-spinner"></div>
+              <p style="margin-top:16px; font-weight:600; color:#0f172a;">Signing in...</p>
+            </div>
+          </div>
+
+          <div class="glass-panel auth-container" id="auth-card">
+            <!-- Brand Header -->
+            <div class="auth-header">
+              <div class="auth-logo-badge">
+                <i class="fa-solid fa-gem" style="font-size:24px; color:#d53f8c;"></i>
+              </div>
+              <h2 id="authTitle">Welcome to GatherGO</h2>
+              <p id="authSubtitle">Discover and reserve luxury venues and event services</p>
+            </div>
+
+            <!-- Segmented Tab Switcher -->
+            <div class="auth-tab-switch">
+              <button type="button" class="auth-tab-btn active" id="tabSignIn" onclick="setAuthMode('signin')">
+                <i class="fa-solid fa-arrow-right-to-bracket"></i> Sign In
+              </button>
+              <button type="button" class="auth-tab-btn" id="tabSignUp" onclick="setAuthMode('signup')">
+                <i class="fa-solid fa-user-plus"></i> Create Account
+              </button>
+            </div>
+
+            <!-- Auth Form -->
+            <form class="auth-form" id="authForm" onsubmit="handleAuth(event)">
+              <!-- Signup specific fields -->
+              <div id="signupOnlyFields" style="display:none;">
+                <div class="input-field-wrapper">
+                  <label class="field-label">Full Name</label>
+                  <div class="input-group">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="authName" placeholder="Enter your full name">
+                  </div>
+                </div>
+
+                <div class="input-field-wrapper">
+                  <label class="field-label">Mobile Number</label>
+                  <div class="input-group">
+                    <i class="fa-solid fa-phone"></i>
+                    <input type="text" id="authPhone" placeholder="+91 98765 43210">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Shared fields -->
+              <div class="input-field-wrapper">
+                <label class="field-label">Email Address</label>
+                <div class="input-group">
+                  <i class="fa-solid fa-envelope"></i>
+                  <input type="email" id="authEmail" placeholder="name@company.com" required autocomplete="email">
+                </div>
+              </div>
+
+              <div class="input-field-wrapper">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                  <label class="field-label" style="margin-bottom:0;">Password</label>
+                  <span id="forgotPassLink" style="font-size:12px; color:#d53f8c; cursor:pointer; font-weight:600;" onclick="showToast('Password reset link sent to your email', 'info')">Forgot?</span>
+                </div>
+                <div class="input-group">
+                  <i class="fa-solid fa-lock"></i>
+                  <input type="password" id="authPassword" placeholder="••••••••••••" required autocomplete="current-password">
+                  <button type="button" class="toggle-password-btn" onclick="togglePasswordVisibility()" title="Show/Hide Password">
+                    <i class="fa-solid fa-eye" id="passwordEyeIcon"></i>
+                  </button>
+                </div>
+              </div>
+
+              <button type="submit" id="authSubmitBtn" class="btn-primary auth-submit-btn">
+                <span>Sign In</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+
+              <!-- Divider -->
+              <div class="auth-divider">
+                <span>or continue with</span>
+              </div>
+
+              <!-- Real Google Sign-In Button -->
+              <button type="button" class="google-auth-btn" onclick="openGoogleAuthModal()">
+                <svg width="18" height="18" viewBox="0 0 48 48" style="vertical-align:middle; margin-right:8px;">
+                  <path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/>
+                  <path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/>
+                  <path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/>
+                  <path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"/>
+                </svg>
+                <span>Continue with Google</span>
+              </button>
+              <div style="text-align:center; margin-top:20px; padding-top:16px; border-top:1px solid #e2e8f0;">
+                <button type="button" onclick="navigate('admin-login')" 
+                        style="background:#f8fafc; border:1px solid #cbd5e1; color:#475569; font-size:13px; font-weight:700; padding:8px 16px; border-radius:8px; cursor:pointer; display:inline-flex; align-items:center; gap:6px; transition:0.2s;"
+                        onmouseover="this.style.background='#0f172a'; this.style.color='#fff'; this.style.borderColor='#0f172a';"
+                        onmouseout="this.style.background='#f8fafc'; this.style.color='#475569'; this.style.borderColor='#cbd5e1';">
+                  <i class="fa-solid fa-shield-halved" style="color:#f43f5e;"></i>
+                  <span>Platform Operator? Admin Portal Login &rarr;</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+
+    <!-- ========================================== -->
+    <!-- 2. HOME / OVERVIEW PAGE                    -->
+    <!-- ========================================== -->
+    <section id="view-home" class="view-section" style="display: none;">
+      <!-- Hero Header -->
+      <header class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <span class="badge">Voted #1 Premium Booking Engine 2026</span>
+          <h1>Architecting Unforgettable Corporate & Private Experiences</h1>
+          <div class="hero-divider"></div>
+          <p>Discover, compare, and instantly reserve elite venues and world-class vendors through our state-of-the-art platform.</p>
+          
+        </div>
+
+    
+      </header>
+
+      <!-- Stats Section -->
+      <section class="section stats-section" style="background:white; border-bottom:1px solid #f1f5f9;">
+        <div class="container grid" style="grid-template-columns: repeat(4, 1fr); text-align:center;">
+          <div class="stat-item animate-fade-up">
+            <h2 style="font-size:40px; color:#d53f8c; margin-bottom:5px;">2,400+</h2>
+            <p style="color:#64748b; font-weight:600;">Premium Venues</p>
+          </div>
+
+    
+          <div class="stat-item animate-fade-up delay-1">
+            <h2 style="font-size:40px; color:#d53f8c; margin-bottom:5px;">1.2M</h2>
+            <p style="color:#64748b; font-weight:600;">Guests Hosted</p>
+          </div>
+
+    
+          <div class="stat-item animate-fade-up delay-2">
+            <h2 style="font-size:40px; color:#d53f8c; margin-bottom:5px;">150+</h2>
+            <p style="color:#64748b; font-weight:600;">Certified Planners</p>
+          </div>
+
+    
+          <div class="stat-item animate-fade-up delay-3">
+            <h2 style="font-size:40px; color:#d53f8c; margin-bottom:5px;">4.9/5</h2>
+            <p style="color:#64748b; font-weight:600;">Average Rating</p>
+          </div>
+
+    
+        </div>
+
+    
+      </section>
+
+      <!-- Featured Venues -->
+      <section class="section container">
+        <div class="section-header text-center animate-fade-up">
+          <h2>Hand-Selected Premium Venues</h2>
+          <p>We rigorously vet every property to ensure compliance with our luxury standards.</p>
+        </div>
+
+    
+        <div class="grid featured-grid" id="homeFeaturedGrid">
+          <!-- Populated by JS -->
+        </div>
+
+    
+        <div class="text-center mt-4">
+          <button class="btn-outline" onclick="navigate('hotels')" style="padding:16px 40px;">Explore Full Catalog <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+
+    
+      </section>
+
+      <!-- Why Choose Us -->
+      <section class="section" style="background:#f8fafc;">
+        <div class="container">
+          <div class="grid" style="grid-template-columns: 1fr 1fr; align-items:center; gap:60px;">
+            <div class="animate-fade-up">
+              <h2>Enterprise-Grade Booking Infrastructure</h2>
+              <p style="font-size:18px; color:#64748b; margin-bottom:24px;">GatherGO wasn't just built for consumers. It was engineered for high-scale event architecture.</p>
+              
+              <ul style="list-style:none; padding:0; margin:0;">
+                <li style="display:flex; align-items:flex-start; margin-bottom:20px;">
+                  <i class="fa-solid fa-check-circle" style="color:#d53f8c; font-size:24px; margin-right:16px;"></i>
+                  <div>
+                    <h4 style="margin:0 0 4px 0;">Real-Time Availability Engine</h4>
+                    <p style="margin:0; color:#64748b; font-size:15px;">Our proprietary API syncs with property management systems to ensure 100% accurate booking dates.</p>
+                  </div>
+
+    
+                </li>
+                <li style="display:flex; align-items:flex-start; margin-bottom:20px;">
+                  <i class="fa-solid fa-shield-halved" style="color:#d53f8c; font-size:24px; margin-right:16px;"></i>
+                  <div>
+                    <h4 style="margin:0 0 4px 0;">Secure Transaction Escrow</h4>
+                    <p style="margin:0; color:#64748b; font-size:15px;">Payments are held in secure escrow until your event successfully concludes, ensuring zero financial risk.</p>
+                  </div>
+
+    
+                </li>
+              </ul>
+            </div>
+
+    
+            <div class="animate-fade-up delay-1">
+              <img src="assets/corporate_event.png" alt="Corporate Event" style="width:100%; border-radius:24px; box-shadow:0 20px 40px rgba(0,0,0,0.1);">
+            </div>
+
+    
+          </div>
+
+    
+        </div>
+
+    
+      </section>
+    </section>
+
+
+    <!-- ========================================== -->
+    <!-- 3. VENUES DIRECTORY PAGE                   -->
+    <!-- ========================================== -->
+    <section id="view-hotels" class="view-section" style="display: none;">
+      <div class="page-header">
+        <div class="container animate-fade-up">
+          <h1>The Venue Directory</h1>
+          <p>Use our advanced algorithmic filters to pinpoint your exact requirements.</p>
+        </div>
+
+    
+      </div>
+
+    
+      
+      <div class="container layout-sidebar">
+        <!-- Advanced Filters -->
+        <aside class="sidebar glass-card animate-fade-up">
+          <h3>Advanced Filters</h3>
+          
+          <div class="filter-group">
+            <label>Geographic Region</label>
+            <select id="locationFilter" onchange="filterVenues()">
+              <option value="all">Global (All Locations)</option>
+              <option value="Mumbai">Mumbai, India</option>
+              <option value="Delhi">Delhi, India</option>
+              <option value="Goa">Goa, India</option>
+              <option value="Bangalore">Bangalore, India</option>
+            </select>
+          </div>
+
+    
+          
+          <div class="filter-group">
+            <label>Venue Classification</label>
+            <select id="typeFilter" onchange="filterVenues()">
+              <option value="all">All Types</option>
+              <option value="Hotel">Luxury Hotel</option>
+              <option value="Resort">Beach/Nature Resort</option>
+              <option value="Palace">Heritage Palace</option>
+              <option value="Hall">Corporate Hall</option>
+            </select>
+          </div>
+
+    
+
+          <div class="filter-group">
+            <label>Maximum Daily Budget</label>
+            <input type="range" id="priceFilter" min="5000" max="50000" step="1000" value="50000" oninput="updatePriceLabel(); filterVenues();">
+            <div class="price-labels">
+              <span>₹5K</span>
+              <span id="currentPriceLabel">₹50K+</span>
+            </div>
+
+    
+          </div>
+
+    
+
+          <div class="filter-group">
+            <label>Required Amenities</label>
+            <div class="checkbox-group">
+              <label><input type="checkbox" class="amenity-filter" value="Pool" onchange="filterVenues()"> Olympic Pool</label>
+              <label><input type="checkbox" class="amenity-filter" value="Wifi" onchange="filterVenues()"> Enterprise Fiber Wifi</label>
+              <label><input type="checkbox" class="amenity-filter" value="Catering" onchange="filterVenues()"> Executive Catering</label>
+              <label><input type="checkbox" class="amenity-filter" value="Parking" onchange="filterVenues()"> Valet Fleet Parking</label>
+              <label><input type="checkbox" class="amenity-filter" value="AC" onchange="filterVenues()"> Climate Control</label>
+            </div>
+
+    
+          </div>
+
+    
+        </aside>
+        
+        <!-- Results Grid -->
+        <main class="venues-content animate-fade-up delay-1">
+          <div class="results-meta" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+            <p style="font-size:18px; font-weight:600;">Showing <span id="venueCount" style="color:#d53f8c;">0</span> available properties</p>
+            <select style="padding:10px; border-radius:8px; border:1px solid #e2e8f0; font-family:inherit;">
+              <option>Sort by: Highly Rated</option>
+              <option>Sort by: Price (Low to High)</option>
+              <option>Sort by: Price (High to Low)</option>
+            </select>
+          </div>
+
+    
+          <div class="grid venues-grid" id="venuesGrid">
+            <!-- Populated by JS -->
+          </div>
+
+    
+          <div id="paginationControls" style="display:flex; justify-content:center; gap:8px; margin-top:32px;">
+            <!-- Populated by JS -->
+          </div>
+
+    
+        </main>
+      </div>
+
+    
+    </section>
+
+
+    <!-- ========================================== -->
+    <!-- 4. VENUE DETAILS PAGE                      -->
+    <!-- ========================================== -->
+    <section id="view-hotel-details" class="view-section" style="display: none;">
+      <div class="venue-hero" id="detailHeroImage">
+        <div class="hero-overlay"></div>
+        <div class="container venue-hero-content animate-fade-up">
+          <span class="badge" id="detailRatingBadge"><i class="fa-solid fa-star"></i> 5.0 Rated</span>
+          <h1 id="detailTitle">Venue Title</h1>
+          <p><i class="fa-solid fa-location-dot"></i> <span id="detailLocation">Location</span> &bull; <span id="detailType">Type</span></p>
+        </div>
+
+    
+      </div>
+
+    
+      
+      <div class="container layout-details mt-negative">
+        <div class="details-main glass-card animate-fade-up">
+          
+          <!-- Tabs for Details -->
+          <div class="details-tabs" style="border-bottom:2px solid #f1f5f9; margin-bottom:32px; display:flex; gap:32px;">
+            <h3 id="tabBtn-overview" class="active-tab" onclick="switchTab('overview')">Overview</h3>
+            <h3 id="tabBtn-floorplans" class="inactive-tab" onclick="switchTab('floorplans')">Floor Plans</h3>
+            <h3 id="tabBtn-reviews" class="inactive-tab" onclick="switchTab('reviews')">Reviews (128)</h3>
+            <h3 id="tabBtn-policies" class="inactive-tab" onclick="switchTab('policies')">Policies</h3>
+          </div>
+
+    
+
+          <div id="tab-overview" class="tab-content">
+            <h2>Property Overview</h2>
+            <p>This premium property is meticulously maintained to provide an unparalleled experience. It features expansive ballrooms, state-of-the-art audiovisual capabilities, and dedicated VIP lounges. Perfect for high-stakes corporate retreats, lavish weddings, or exclusive galas.</p>
+            
+            <h3 class="mt-4">Property Specifications & Amenities</h3>
+            <div class="amenities-grid" id="detailAmenities">
+              <!-- Populated by JS -->
+            </div>
+
+    
+            
+            <h3 class="mt-4">High-Resolution Gallery</h3>
+            <div class="grid gallery-mini-grid" id="detailGallery">
+              <!-- Populated by JS -->
+            </div>
+
+    
+
+            <h3 class="mt-4">Location & Logistics</h3>
+            <div style="height:250px; background:#e2e8f0; border-radius:16px; display:flex; align-items:center; justify-content:center; color:#64748b; font-weight:600;">
+              <i class="fa-solid fa-map-location-dot" style="font-size:32px; margin-right:12px;"></i> Interactive Map Integration Area
+            </div>
+
+    
+          </div>
+
+    
+
+          <div id="tab-floorplans" class="tab-content" style="display:none;">
+            <h2>Floor Plans & Capacities</h2>
+            <p>Explore our highly adaptable floor plans designed to accommodate varying guest sizes and configurations. We offer banquet, theater, classroom, and U-shape setups.</p>
+            <div style="margin-top:20px; background:#f8fafc; padding:24px; border-radius:12px; border:1px solid #e2e8f0;">
+              <h4 style="margin-bottom:12px;">Grand Ballroom</h4>
+              <p>Area: 15,000 sq ft &bull; Capacity: 1,200 (Banquet) / 2,000 (Reception)</p>
+            </div>
+
+    
+            <div style="margin-top:16px; background:#f8fafc; padding:24px; border-radius:12px; border:1px solid #e2e8f0;">
+              <h4 style="margin-bottom:12px;">Executive Lounge</h4>
+              <p>Area: 2,500 sq ft &bull; Capacity: 50 (Boardroom) / 100 (Reception)</p>
+            </div>
+
+    
+          </div>
+
+    
+
+          <div id="tab-reviews" class="tab-content" style="display:none;">
+            <h2>Verified Client Reviews</h2>
+            <div style="margin-top:20px; border-bottom:1px solid #f1f5f9; padding-bottom:16px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h4 style="margin:0;">Cognizant Technologies</h4>
+                <span style="color:#fbbf24;"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
+              </div>
+
+    
+              <p style="margin-top:8px; font-size:14px; color:#64748b;">"Absolutely phenomenal experience. The venue staff was highly professional, and the technology integration was flawless for our global town hall."</p>
+            </div>
+
+    
+            <div style="margin-top:16px; border-bottom:1px solid #f1f5f9; padding-bottom:16px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h4 style="margin:0;">Vertex Solutions</h4>
+                <span style="color:#fbbf24;"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></span>
+              </div>
+
+    
+              <p style="margin-top:8px; font-size:14px; color:#64748b;">"A truly premium location. The catering exceeded expectations, and the VIP lounge was perfect for our executive networking session."</p>
+            </div>
+
+    
+          </div>
+
+    
+
+          <div id="tab-policies" class="tab-content" style="display:none;">
+            <h2>Booking & Cancellation Policies</h2>
+            <ul style="margin-top:16px; line-height:1.8; color:#334155;">
+              <li><strong>Deposit:</strong> A 20% non-refundable deposit is required to secure the reservation.</li>
+              <li><strong>Cancellation:</strong> Full refund minus deposit if canceled within 60 days of the event. No refunds within 30 days.</li>
+              <li><strong>Insurance:</strong> All corporate events must provide a certificate of liability insurance.</li>
+              <li><strong>Catering:</strong> External catering is only permitted with prior approval and an additional buyout fee.</li>
+              <li><strong>Noise Ordinance:</strong> Amplified music must end by midnight in outdoor areas.</li>
+            </ul>
+          </div>
+
+    
+        </div>
+
+    
+        
+        <aside class="details-sidebar animate-fade-up delay-1">
+          <div class="booking-card glass-card sticky">
+            <div class="price-header">
+              <h3 id="detailPrice">₹0</h3>
+              <span>/ 24h period</span>
+            </div>
+
+    
+            
+            <hr>
+            <p style="font-size:14px; color:#64748b; font-weight:600; margin-bottom:16px;"><i class="fa-solid fa-bolt" style="color:#f59e0b;"></i> High Demand: 4 bookings today.</p>
+            
+            <div class="price-breakdown">
+              <div class="price-row"><span>Base Property Rate</span><span id="detailBase">₹0</span></div>
+              <div class="price-row"><span>Platform Fee (2%)</span><span id="detailFee">₹0</span></div>
+              <div class="price-row"><span>GST (18%)</span><span id="detailTax">₹0</span></div>
+              <div class="price-row total"><span>Total Expected</span><span id="detailTotal">₹0</span></div>
+            </div>
+
+    
+            
+            <button class="btn-primary w-100 mt-4" id="initBookingBtn" style="font-size:18px; padding:18px;">Initiate Reservation</button>
+            <p class="text-muted text-center mt-3" style="font-size: 13px;"><i class="fa-solid fa-lock"></i> Secured via SSL Encryption. No charge applied yet.</p>
+          </div>
+
+    
+        </aside>
+      </div>
+
+    
+    </section>
+    <!-- 5. CHECKOUT / PAYMENT PAGE -->
+    <section id="view-checkout" class="view-section" style="display: none;">
+      <div class="page-header">
+        <div class="container animate-fade-up">
+          <h1>Complete Your Reservation</h1>
+          <p>Securely finalize your corporate booking at <span id="checkoutVenueName" style="color:#d53f8c; font-weight:700;">Venue</span>.</p>
+        </div>
+
+    
+      </div>
+
+    
+
+      <div class="container layout-details mt-negative">
+        <div class="details-main glass-card animate-fade-up">
+          <div class="payment-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:32px;">
+            <h2 style="margin:0;">Payment Information</h2>
+            <div style="display:flex; gap:12px; font-size:24px; color:#cbd5e1;">
+              <i class="fa-brands fa-cc-visa"></i>
+              <i class="fa-brands fa-cc-mastercard"></i>
+              <i class="fa-brands fa-cc-apple-pay"></i>
+            </div>
+
+    
+          </div>
+
+    
+
+          <div class="payment-methods" style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:32px;">
+            <div class="method-card active" onclick="selectPaymentMethod('card', this)" style="border:2px solid #d53f8c; padding:20px; border-radius:12px; cursor:pointer; background:#fff5f7;">
+              <i class="fa-solid fa-credit-card" style="font-size:24px; margin-bottom:12px; color:#d53f8c;"></i>
+              <h4 style="margin:0;">Credit / Debit Card</h4>
+              <p style="font-size:13px; color:#64748b; margin-top:4px;">Visa, Mastercard, Amex</p>
+            </div>
+
+    
+            <div class="method-card" onclick="selectPaymentMethod('upi', this)" style="border:2px solid #f1f5f9; padding:20px; border-radius:12px; cursor:pointer;">
+              <i class="fa-solid fa-mobile-screen" style="font-size:24px; margin-bottom:12px; color:#64748b;"></i>
+              <h4 style="margin:0;">UPI / Net Banking</h4>
+              <p style="font-size:13px; color:#64748b; margin-top:4px;">GPay, PhonePe, Corporate Banking</p>
+            </div>
+
+    
+          </div>
+
+    
+
+          <div id="payment-card-fields">
+            <div class="input-group" style="margin-bottom:20px;">
+              <label style="display:block; margin-bottom:8px; font-weight:600;">Cardholder Name</label>
+              <input type="text" placeholder="Full name on card" style="width:100%; padding:14px; border:2px solid #f1f5f9; border-radius:10px;" value="HR MANAGER - COGNIZANT">
+            </div>
+
+    
+            <div class="input-group" style="margin-bottom:20px;">
+              <label style="display:block; margin-bottom:8px; font-weight:600;">Card Number</label>
+              <input type="text" placeholder="0000 0000 0000 0000" style="width:100%; padding:14px; border:2px solid #f1f5f9; border-radius:10px;">
+            </div>
+
+    
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+              <div class="input-group">
+                <label style="display:block; margin-bottom:8px; font-weight:600;">Expiration Date</label>
+                <input type="text" placeholder="MM/YY" style="width:100%; padding:14px; border:2px solid #f1f5f9; border-radius:10px;">
+              </div>
+
+    
+              <div class="input-group">
+                <label style="display:block; margin-bottom:8px; font-weight:600;">CVV</label>
+                <input type="password" placeholder="***" style="width:100%; padding:14px; border:2px solid #f1f5f9; border-radius:10px;">
+              </div>
+
+    
+            </div>
+
+    
+          </div>
+
+    
+
+          <div id="payment-upi-fields" style="display:none;">
+            <div class="input-group" style="margin-bottom:20px;">
+              <label style="display:block; margin-bottom:8px; font-weight:600;">UPI ID</label>
+              <input type="text" placeholder="username@upi" style="width:100%; padding:14px; border:2px solid #f1f5f9; border-radius:10px;">
+            </div>
+
+    
+            <p style="font-size:14px; color:#64748b;">A request will be sent to your UPI app once you confirm.</p>
+          </div>
+
+    
+          
+          <div style="margin-top:40px; padding:24px; background:#f8fafc; border-radius:12px; border:1px solid #e2e8f0;">
+            <label style="display:flex; gap:12px; cursor:pointer;">
+              <input type="checkbox" checked style="margin-top:4px;">
+              <span style="font-size:14px; color:#475569;">I agree to the GatheringGO <a href="#" style="color:#d53f8c;">Terms of Service</a> and the property's <a href="#" style="color:#d53f8c;">Booking Policies</a>.</span>
+            </label>
+          </div>
+
+    
+        </div>
+
+    
+
+        <aside class="details-sidebar animate-fade-up delay-1">
+          <div class="booking-card glass-card sticky">
+            <h3>Reservation Summary</h3>
+            <div id="checkoutSummary" style="margin-top:20px;">
+              <!-- Filled by JS -->
+            </div>
+
+    
+            <hr style="margin:20px 0;">
+            <div class="price-breakdown">
+              <div class="price-row total" style="font-size:24px;">
+                <span>Total Due</span>
+                <span id="checkoutTotal">₹0</span>
+              </div>
+
+    
+            </div>
+
+    
+            <button class="btn-primary w-100 mt-4" style="font-size:18px; padding:20px;" onclick="processPayment()">
+              <i class="fa-solid fa-lock"></i> Finalize Payment
+            </button>
+            <p style="text-align:center; font-size:13px; color:#94a3b8; margin-top:16px;">
+              <i class="fa-solid fa-shield-halved"></i> Secured with 256-bit Encryption
+            </p>
+          </div>
+
+    
+        </aside>
+      </div>
+
+    
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 5. SERVICES PAGE                           -->
+    <!-- ========================================== -->
+    <section id="view-services" class="view-section" style="display: none;">
+      <div class="page-header">
+        <div class="container animate-fade-up">
+          <h1>GatherGO Premium Services</h1>
+          <p>We provide an ecosystem of elite vendors to complement your venue.</p>
+        </div>
+
+    
+      </div>
+
+    
+      
+      <div class="container section">
+        <div class="grid services-grid">
+          
+          <div class="glass-card service-card animate-fade-up">
+            <div class="service-img" style="background-image: url('assets/service_planning.png')"></div>
+            <div class="service-info">
+              <span class="badge" style="margin-bottom:12px;"><i class="fa-solid fa-crown"></i> Elite Tier</span>
+              <h3>Executive Planning</h3>
+              <p>End-to-end event choreography. We handle the stress, you enjoy the applause. Dedicated project manager included.</p>
+              <ul style="text-align:left; color:#64748b; font-size:14px; margin-bottom:24px;">
+                <li>✓ Vendor Negotiation</li>
+                <li>✓ On-site Coordination</li>
+                <li>✓ Risk Management</li>
+              </ul>
+              <button class="btn-outline w-100" onclick="openServiceModal('planning')">Request Consultation</button>
+            </div>
+
+    
+          </div>
+
+    
+          
+          <div class="glass-card service-card animate-fade-up delay-1">
+            <div class="service-img" style="background-image: url('assets/service_catering.png')"></div>
+            <div class="service-info">
+               <span class="badge" style="margin-bottom:12px;"><i class="fa-solid fa-utensils"></i> Culinary</span>
+              <h3>Gourmet Catering</h3>
+              <p>Curated culinary journeys tailored to your audience. From molecular gastronomy to authentic heritage cuisines.</p>
+              <ul style="text-align:left; color:#64748b; font-size:14px; margin-bottom:24px;">
+                <li>✓ Michelin-trained Chefs</li>
+                <li>✓ Dietary Customization</li>
+                <li>✓ Mixology & Bar Staff</li>
+              </ul>
+              <button class="btn-outline w-100" onclick="openServiceModal('catering')">View Tasting Menus</button>
+            </div>
+
+    
+          </div>
+
+    
+          
+          <div class="glass-card service-card animate-fade-up delay-2">
+            <div class="service-img" style="background-image: url('assets/service_media.png')"></div>
+            <div class="service-info">
+              <span class="badge" style="margin-bottom:12px;"><i class="fa-solid fa-camera"></i> Production</span>
+              <h3>Cinematic Media</h3>
+              <p>Capture every moment with our broadcast-quality production team. Drone footage, live-streaming, and 4K editing.</p>
+              <ul style="text-align:left; color:#64748b; font-size:14px; margin-bottom:24px;">
+                <li>✓ Multi-cam Setup</li>
+                <li>✓ Same-day Edits</li>
+                <li>✓ Global Live-Streaming</li>
+              </ul>
+              <button class="btn-outline w-100" onclick="openServiceModal('media')">View Portfolios</button>
+            </div>
+
+    
+          </div>
+
+    
+
+        </div>
+
+    
+      </div>
+
+    
+    </section>
+
+
+    <!-- ========================================== -->
+    <!-- 6. CHECKOUT / BOOKING PAGE                 -->
+    <!-- ========================================== -->
+    <section id="view-booking" class="view-section" style="display: none;">
+      <div class="page-header small-header">
+        <div class="container animate-fade-up">
+          <h1>Finalize Your Reservation</h1>
+        </div>
+
+    
+      </div>
+
+    
+      
+      <div class="container layout-details mt-4">
+        <div class="details-main glass-card animate-fade-up">
+          <h2>1. Event Logistics</h2>
+          <form id="bookingForm" onsubmit="submitBooking(event)">
+            <input type="hidden" id="bookVenueId">
+            <div class="form-row">
+              <div class="input-group">
+                <label style="font-weight:700; margin-bottom:8px; display:block;">Check-in Date & Time</label>
+                <input type="datetime-local" required id="checkin">
+              </div>
+
+    
+              <div class="input-group">
+                <label style="font-weight:700; margin-bottom:8px; display:block;">Check-out Date & Time</label>
+                <input type="datetime-local" required id="checkout">
+              </div>
+
+    
+            </div>
+
+    
+            <div class="input-group">
+              <label style="font-weight:700; margin-bottom:8px; display:block;">Estimated Attendee Count</label>
+              <input type="number" required min="1" placeholder="e.g., 500">
+            </div>
+
+    
+            
+            <h2 class="mt-4 pt-4" style="border-top:1px solid #e2e8f0;">2. Platform Add-ons</h2>
+            <div class="addon-list">
+              <label class="addon-item">
+                <input type="checkbox" id="addon-catering" value="15000" onchange="calculateTotal()">
+                <div class="addon-desc">
+                  <strong>Platinum VIP Catering Package</strong>
+                  <span>Includes 5-course meal and premium bar service for all attendees.</span>
+                </div>
+
+    
+                <span class="addon-price">+₹15,000</span>
+              </label>
+              <label class="addon-item">
+                <input type="checkbox" id="addon-decor" value="8000" onchange="calculateTotal()">
+                <div class="addon-desc">
+                  <strong>Corporate Stage & Lighting Design</strong>
+                  <span>Professional AV setup, LED walls, and ambient architectural lighting.</span>
+                </div>
+
+    
+                <span class="addon-price">+₹8,000</span>
+              </label>
+            </div>
+
+    
+            
+            <h2 class="mt-4 pt-4" style="border-top:1px solid #e2e8f0;">3. Final Confirmation</h2>
+            <button type="submit" class="btn-primary w-100 mt-4" style="font-size:18px; padding:18px;">Confirm Reservation <span id="btnTotalText">₹0</span></button>
+          </form>
+        </div>
+
+    
+        
+        <aside class="details-sidebar animate-fade-up delay-1">
+          <div class="booking-card glass-card sticky">
+            <h3 style="font-size:20px; border-bottom:1px solid #e2e8f0; padding-bottom:12px; margin-bottom:20px;">Reservation Summary</h3>
+            <div class="summary-item mb-4">
+              <img id="bookImage" src="" style="width: 100%; border-radius: 12px; height: 160px; object-fit: cover;">
+              <h4 class="mt-3" id="bookName" style="font-size:22px;">Venue Name</h4>
+              <p class="text-muted" style="font-size: 14px;"><i class="fa-solid fa-location-dot"></i> <span id="bookLocation">Location</span></p>
+            </div>
+
+    
+            
+            <div class="price-breakdown bg-secondary" style="background:#f8fafc; padding:20px; border-radius:12px;">
+              <div class="price-row"><span>Base Daily Rate</span><span id="val-base">₹0</span></div>
+              <div class="price-row" id="row-addons" style="display:none; color:#d53f8c; font-weight:600;"><span>Selected Add-ons</span><span id="val-addons">₹0</span></div>
+              <div class="price-row"><span>GST (18%)</span><span id="val-tax">₹0</span></div>
+              <hr style="border-color:#cbd5e1;">
+              <div class="price-row total" style="margin-top:0; padding-top:0; border:none; font-size:20px;"><span>Grand Total</span><span id="val-total">₹0</span></div>
+            </div>
+
+    
+            
+            <div style="margin-top:24px; font-size:13px; color:#64748b;">
+              <p><i class="fa-solid fa-shield-check" style="color:#10b981;"></i> 100% Money Back Guarantee if cancelled within 48 hours.</p>
+            </div>
+
+    
+          </div>
+
+    
+        </aside>
+      </div>
+
+    
+    </section>
+
+
+    <!-- ========================================== -->
+    <!-- 7. PROFILE / DASHBOARD PAGE                -->
+    <!-- ========================================== -->
+    <section id="view-profile" class="view-section" style="display: none;">
+      <div class="page-header">
+        <div class="container animate-fade-up">
+          <h1 id="profileNameDisplay">User Dashboard</h1>
+          <p>Control center for your enterprise bookings and profile settings.</p>
+        </div>
+
+    
+      </div>
+
+    
+      
+      <div class="container layout-sidebar mt-4">
+        <aside class="sidebar glass-card animate-fade-up">
+          <div class="profile-avatar mb-4 text-center">
+            <div class="avatar large mx-auto" id="profileInitial">U</div>
+            <h3 class="mt-3" id="profileName">User Name</h3>
+            <p class="text-muted" id="profileEmail">email@domain.com</p>
+            <span class="badge success mt-2" style="font-size:11px;">Verified Corporate Account</span>
+          </div>
+
+    
+          <ul class="profile-nav" id="profileNav">
+            <li class="active" onclick="switchProfileTab('active', this)"><i class="fa-solid fa-ticket"></i> Active Reservations</li>
+            <li onclick="switchProfileTab('history', this)"><i class="fa-solid fa-clock-rotate-left"></i> Past History</li>
+            <li onclick="switchProfileTab('billing', this)"><i class="fa-solid fa-credit-card"></i> Billing Methods</li>
+            <li onclick="switchProfileTab('invoices', this)"><i class="fa-solid fa-file-invoice"></i> Invoices & Tax</li>
+            <li onclick="switchProfileTab('settings', this)"><i class="fa-solid fa-gear"></i> Account Settings</li>
+          </ul>
+        </aside>
+        
+        <main class="profile-content animate-fade-up delay-1">
+          <div class="glass-card" style="min-height:500px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:16px; margin-bottom:24px;">
+              <h2 id="profileContentTitle" style="margin:0;">Active Reservations</h2>
+              <button class="btn-outline" style="padding:8px 16px; font-size:13px;"><i class="fa-solid fa-download"></i> Download CSV</button>
+            </div>
+
+    
+            
+            <div id="bookingListContainer">
+              <!-- Populated by JS -->
+            </div>
+
+    
+          </div>
+
+    
+        </main>
+      </div>
+
+    
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 8. INVOICES & FINANCIAL STATEMENTS PAGE     -->
+    <!-- ========================================== -->
+    <section id="view-invoices" class="view-section" style="display: none;">
+      <div class="page-header">
+        <div class="container animate-fade-up">
+          <h1>Tax Invoices & Financial Statements</h1>
+          <p>Generated dynamically by Node.js microservices and persisted on Amazon EFS shared storage.</p>
+        </div>
+
+    
+      </div>
+
+    
+      <div class="container mt-4">
+        <div class="glass-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; padding-bottom:16px; border-bottom:1px solid #e2e8f0;">
+            <div>
+              <h2 style="margin:0 0 6px 0;">Official Billing History</h2>
+              <p style="margin:0; color:#64748b; font-size:14px;">Compliant with 18% GST and enterprise auditing guidelines.</p>
+            </div>
+
+    
+            <button class="btn-outline" onclick="loadInvoices()"><i class="fa-solid fa-arrows-rotate"></i> Refresh</button>
+          </div>
+
+    
+          <div id="invoicesListContainer">
+            <!-- Populated by JS -->
+          </div>
+
+    
+        </div>
+
+    
+      </div>
+
+    
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 9. CUSTOM RFP & QUOTATION BUILDER PAGE     -->
+    <!-- ========================================== -->
+    <section id="view-rfp" class="view-section" style="display: none;">
+      <div class="page-header">
+        <div class="container animate-fade-up">
+          <h1>Enterprise RFP & Quotation Engine</h1>
+          <p>Configure custom parameters for multi-day conferences, weddings, or corporate summits.</p>
+        </div>
+
+    
+      </div>
+
+    
+      <div class="container layout-details mt-4">
+        <div class="details-main">
+          <form id="rfpForm" onsubmit="submitRfp(event)">
+            <!-- Step 1 -->
+            <div class="rfp-step-card animate-fade-up">
+              <h3><i class="fa-solid fa-hotel" style="color:var(--primary-solid);"></i> 1. Select Venue & Schedule</h3>
+              <div class="form-row">
+                <div class="input-group">
+                  <label style="font-weight:600; margin-bottom:6px; display:block;">Target Venue Property</label>
+                  <select id="rfpVenueSelect" required onchange="calculateRfpEstimate()">
+                    <!-- Populated by JS -->
+                  </select>
+                </div>
+
+    
+                <div class="input-group">
+                  <label style="font-weight:600; margin-bottom:6px; display:block;">Target Event Date</label>
+                  <input type="date" id="rfpEventDate" required>
+                </div>
+
+    
+              </div>
+
+    
+            </div>
+
+    
+
+            <!-- Step 2 -->
+            <div class="rfp-step-card animate-fade-up delay-1">
+              <h3><i class="fa-solid fa-users" style="color:var(--primary-solid);"></i> 2. Event Scope & Capacity</h3>
+              <div class="form-row">
+                <div class="input-group">
+                  <label style="font-weight:600; margin-bottom:6px; display:block;">Event Category</label>
+                  <select id="rfpEventType" onchange="calculateRfpEstimate()">
+                    <option value="Corporate Summit">Corporate Leadership Summit</option>
+                    <option value="Luxury Wedding">Luxury Destination Wedding</option>
+                    <option value="Product Launch">Global Product Launch</option>
+                    <option value="Annual Gala">Charity & Executive Gala</option>
+                  </select>
+                </div>
+
+    
+                <div class="input-group">
+                  <label style="font-weight:600; margin-bottom:6px; display:block;">Estimated Attendees (<span id="rfpAttendeeCountText">350</span>)</label>
+                  <input type="range" id="rfpAttendees" min="50" max="2500" step="50" value="350" oninput="document.getElementById('rfpAttendeeCountText').innerText=this.value; calculateRfpEstimate();">
+                </div>
+
+    
+              </div>
+
+    
+
+              <label style="font-weight:600; margin-top:16px; margin-bottom:8px; display:block;">Floorplan & Seating Architecture</label>
+              <div class="layout-card-group">
+                <div class="layout-option-card selected" onclick="selectRfpLayout('Banquet', this)">
+                  <i class="fa-solid fa-utensils"></i>
+                  <span>Banquet Rounds</span>
+                </div>
+
+    
+                <div class="layout-option-card" onclick="selectRfpLayout('Theater', this)">
+                  <i class="fa-solid fa-chalkboard-user"></i>
+                  <span>Theater Style</span>
+                </div>
+
+    
+                <div class="layout-option-card" onclick="selectRfpLayout('Classroom', this)">
+                  <i class="fa-solid fa-graduation-cap"></i>
+                  <span>Classroom Tiered</span>
+                </div>
+
+    
+                <div class="layout-option-card" onclick="selectRfpLayout('U-Shape', this)">
+                  <i class="fa-solid fa-arrows-split-up-and-left"></i>
+                  <span>U-Shape Board</span>
+                </div>
+
+    
+              </div>
+
+    
+              <input type="hidden" id="rfpLayoutChoice" value="Banquet">
+            </div>
+
+    
+
+            <!-- Step 3 -->
+            <div class="rfp-step-card animate-fade-up delay-2">
+              <h3><i class="fa-solid fa-cloud-arrow-up" style="color:var(--primary-solid);"></i> 3. Client Details & S3 Document Upload</h3>
+              <div class="form-row">
+                <div class="input-group">
+                  <label style="font-weight:600; margin-bottom:6px; display:block;">Authorized Contact Name</label>
+                  <input type="text" id="rfpClientName" required placeholder="Full Name">
+                </div>
+
+    
+                <div class="input-group">
+                  <label style="font-weight:600; margin-bottom:6px; display:block;">Corporate Email</label>
+                  <input type="email" id="rfpClientEmail" required placeholder="name@company.com">
+                </div>
+
+    
+              </div>
+
+    
+              <div class="input-group" style="margin-top:16px;">
+                <label style="font-weight:600; margin-bottom:6px; display:block;">Upload Event Brief / SOW Specification</label>
+                <input type="file" id="rfpBriefFile" accept=".pdf,.doc,.docx" style="padding:10px; border:1px dashed #cbd5e1; border-radius:12px; background:#f8fafc; width:100%;">
+                <small style="color:#64748b; margin-top:4px; display:block;">Supports PDF, DOCX up to 15MB. Enterprise End-to-End Encryption.</small>
+              </div>
+
+    
+              <div class="input-group" style="margin-top:16px;">
+                <label style="font-weight:600; margin-bottom:6px; display:block;">Special Requirements or Staging Needs</label>
+                <textarea id="rfpRequirements" rows="3" placeholder="Specify AV requirements, translation booths, special artist greenrooms, etc." style="width:100%; padding:12px; border-radius:12px; border:1px solid #cbd5e1; font-family:inherit;"></textarea>
+              </div>
+
+    
+
+              <button type="submit" class="btn-primary w-100 mt-4" style="font-size:18px; padding:18px;">
+                <i class="fa-solid fa-paper-plane" style="margin-right:8px;"></i> Submit Enterprise RFP
+              </button>
+            </div>
+
+    
+          </form>
+        </div>
+
+    
+
+        <aside class="details-sidebar animate-fade-up delay-1">
+          <div class="booking-card glass-card sticky">
+            <h3 style="font-size:20px; border-bottom:1px solid #e2e8f0; padding-bottom:12px; margin-bottom:16px;">Live Quotation Estimator</h3>
+            <p style="color:#64748b; font-size:13px; margin-bottom:20px;">Automated estimate calculated based on attendee load and venue classification.</p>
+            
+            <div class="price-breakdown bg-secondary" style="background:#f8fafc; padding:20px; border-radius:12px;">
+              <div class="price-row"><span>Base Venue Rate</span><span id="rfp-val-base">₹0</span></div>
+              <div class="price-row"><span>Catering & Banquet</span><span id="rfp-val-catering">₹0</span></div>
+              <div class="price-row"><span>Staging & AV</span><span id="rfp-val-av">₹0</span></div>
+              <div class="price-row"><span>GST & Surcharge (18%)</span><span id="rfp-val-tax">₹0</span></div>
+              <hr style="border-color:#cbd5e1;">
+              <div class="price-row total" style="margin-top:0; padding-top:0; border:none; font-size:20px;">
+                <span>Estimated Total</span><span id="rfp-val-total">₹0</span>
+              </div>
+
+    
+            </div>
+
+    
+            <div style="margin-top:20px; font-size:12px; color:#64748b; line-height:1.6;">
+              <p><i class="fa-solid fa-check-double" style="color:#10b981;"></i> Final negotiated rate will be locked after our venue architect reviews your brief.</p>
+            </div>
+
+    
+          </div>
+
+    
+        </aside>
+      </div>
+
+    
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 10. VERIFIED REVIEWS & SHOWCASE PAGE       -->
+    <!-- ========================================== -->
+    <section id="view-reviews" class="view-section" style="display: none;">
+      <div class="page-header">
+        <div class="container animate-fade-up">
+          <h1>Verified Showcase & Client Experiences</h1>
+          <p>Real event photographs hosted on Amazon S3 and authenticated corporate feedback.</p>
+        </div>
+
+    
+      </div>
+
+    
+      <div class="container mt-4">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+          <div>
+            <h2 style="margin:0 0 6px 0;">Event Gallery & Reviews</h2>
+            <p style="margin:0; color:#64748b;">Browse real setups from verified weddings, summits, and galas.</p>
+          </div>
+
+    
+          <button class="btn-primary" onclick="openReviewModal()"><i class="fa-solid fa-plus"></i> Share Experience</button>
+        </div>
+
+    
+
+        <div class="review-showcase-grid" id="reviewsShowcaseGrid">
+          <!-- Populated by JS -->
+        </div>
+
+    
+      </div>
+
+    
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 11. ADMIN & VENDOR PARTNER PORTAL          -->
+    <!-- ========================================== -->
+    
+    <!-- ========================================== -->
+    <!-- DEDICATED ADMIN LOGIN PAGE                 -->
+    <!-- ========================================== -->
+    <section id="view-admin-login" class="view-section" style="display: none; padding-top:0 !important; margin-top:0 !important;">
+      <div class="admin-auth-page">
+        <div class="admin-auth-card animate-fade-up">
+          <div class="admin-auth-header">
+            <div class="admin-shield-icon">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h2>Enterprise Admin Console</h2>
+            <p>GatherGO Supervisory Gateway · Authorized Staff Only</p>
+            <div class="admin-badge-pill">
+              <i class="fa-solid fa-lock"></i> Sign-In Only · Strict Security
+            </div>
+          </div>
+
+          <!-- SIGN-IN ONLY FORM - NO REGISTRATION -->
+          <form id="adminLoginForm" onsubmit="handleAdminLogin(event)" style="margin-top:24px;">
+            <div class="input-field-wrapper">
+              <label class="field-label" style="color:#e2e8f0; font-size:13px; font-weight:700;">Administrator Email</label>
+              <div class="input-group">
+                <i class="fa-solid fa-envelope" style="color:#94a3b8;"></i>
+                <input type="email" id="adminAuthEmail" placeholder="admin@gathergo.com" required value="admin@gathergo.com"
+                       style="background:#1e293b; color:white; border:1.5px solid #334155; padding:12px 14px 12px 42px; border-radius:12px; width:100%; box-sizing:border-box;">
+              </div>
+            </div>
+
+            <div class="input-field-wrapper" style="margin-top:16px;">
+              <label class="field-label" style="color:#e2e8f0; font-size:13px; font-weight:700;">Security Passcode</label>
+              <div class="input-group">
+                <i class="fa-solid fa-key" style="color:#94a3b8;"></i>
+                <input type="password" id="adminAuthPassword" placeholder="Admin@123" required value="Admin@123"
+                       style="background:#1e293b; color:white; border:1.5px solid #334155; padding:12px 14px 12px 42px; border-radius:12px; width:100%; box-sizing:border-box;">
+              </div>
+            </div>
+
+            <button type="submit" id="adminAuthSubmitBtn" class="btn-primary" 
+                    style="width:100%; margin-top:22px; padding:14px; font-weight:700; border-radius:12px; background:linear-gradient(135deg, #d53f8c, #9f1239); display:flex; justify-content:center; align-items:center; gap:8px; cursor:pointer;">
+              <i class="fa-solid fa-arrow-right-to-bracket"></i>
+              <span>Access Command Center</span>
+            </button>
+          </form>
+
+          <!-- BOTTOM LINK: BACK TO USER PORTAL -->
+          <div style="text-align:center; margin-top:24px; padding-top:18px; border-top:1px solid #1e293b;">
+            <button type="button" onclick="navigate('auth')" 
+                    style="background:rgba(255,255,255,0.06); border:1px solid #334155; color:#cbd5e1; font-size:13px; font-weight:600; padding:10px 18px; border-radius:10px; cursor:pointer; display:inline-flex; align-items:center; gap:8px; transition:0.2s;"
+                    onmouseover="this.style.background='rgba(255,255,255,0.12)'; this.style.color='#fff';"
+                    onmouseout="this.style.background='rgba(255,255,255,0.06)'; this.style.color='#cbd5e1';">
+              <i class="fa-solid fa-arrow-left"></i>
+              <span>Back to User Portal (Client Login)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+<section id="view-admin" class="view-section" style="display: none;">
+      <!-- Dedicated Admin Top Header -->
+      <div class="admin-top-bar">
+        <div class="admin-top-left">
+          <div class="admin-logo-mark">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div>
+            <h3 style="margin:0; font-size:18px; color:white; font-weight:800;">GatherGO <span style="color:#f43f5e;">Command</span></h3>
+            <span style="font-size:12px; color:#94a3b8;">Supervisory & Operational Console</span>
+          </div>
+        </div>
+
+        <div class="admin-top-right">
+          <div class="telemetry-pill-live">
+            <span class="live-dot"></span> System Live & Healthy
+          </div>
+          <button type="button" class="btn-admin-logout" onclick="exitAdminPortal()">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i> Exit to Client Portal
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Layout with Sidebar -->
+      <div class="admin-dashboard-layout">
+        <aside class="admin-nav-sidebar">
+          <div class="admin-sidebar-menu">
+            <button type="button" class="admin-nav-btn active" id="adminNav-overview" onclick="switchAdminTab('overview')">
+              <i class="fa-solid fa-chart-pie"></i> Executive Overview
+            </button>
+            <button type="button" class="admin-nav-btn" id="adminNav-bookings" onclick="switchAdminTab('bookings')">
+              <i class="fa-solid fa-calendar-check"></i> Reservation Pipeline
+            </button>
+            <button type="button" class="admin-nav-btn" id="adminNav-venues" onclick="switchAdminTab('venues')">
+              <i class="fa-solid fa-hotel"></i> Venue Catalog
+            </button>
+            <button type="button" class="admin-nav-btn" id="adminNav-rfp" onclick="switchAdminTab('rfp')">
+              <i class="fa-solid fa-file-contract"></i> Client RFP & SOWs
+            </button>
+            <button type="button" class="admin-nav-btn" id="adminNav-cloud" onclick="switchAdminTab('cloud')">
+              <i class="fa-solid fa-server"></i> System Telemetry
+            </button>
+          </div>
+
+          <div class="admin-sidebar-footer">
+            <p style="margin:0 0 4px 0; font-size:12px; color:#94a3b8; font-weight:600;">Signed in as Administrator</p>
+            <p style="margin:0; font-size:13px; color:white; font-weight:700;" id="adminCurrentEmail">admin@gathergo.com</p>
+          </div>
+        </aside>
+
+        <!-- Admin Main Content Area -->
+        <main class="admin-main-panel">
+          <!-- Overview Tab -->
+          <div id="adminPanel-overview" class="admin-tab-content">
+            <div class="admin-panel-header">
+              <div>
+                <h2>Platform Executive Summary</h2>
+                <p>Live platform telemetry, booking pipeline status, and gross commercial revenue.</p>
+              </div>
+              <button class="btn-outline" onclick="loadAdminData()" style="background:white;"><i class="fa-solid fa-arrows-rotate"></i> Refresh Telemetry</button>
+            </div>
+
+            <!-- KPI Cards -->
+            <div class="admin-metrics-grid">
+              <div class="metric-card">
+                <div>
+                  <p>Gross Platform Revenue</p>
+                  <h3 id="adminTotalRevenue" style="color:#d53f8c;">₹42,85,000</h3>
+                </div>
+                <i class="fa-solid fa-indian-rupee-sign" style="color:#d53f8c; background:#fdf2f8; padding:14px; border-radius:12px;"></i>
+              </div>
+
+              <div class="metric-card">
+                <div>
+                  <p>Total Reservations</p>
+                  <h3 id="adminTotalBookings">128</h3>
+                </div>
+                <i class="fa-solid fa-calendar-check" style="color:#2563eb; background:#eff6ff; padding:14px; border-radius:12px;"></i>
+              </div>
+
+              <div class="metric-card">
+                <div>
+                  <p>Active Luxury Venues</p>
+                  <h3 id="adminTotalVenues">16</h3>
+                </div>
+                <i class="fa-solid fa-city" style="color:#059669; background:#ecfdf5; padding:14px; border-radius:12px;"></i>
+              </div>
+
+              <div class="metric-card">
+                <div>
+                  <p>Corporate RFPs Active</p>
+                  <h3 id="adminTotalRfps">14</h3>
+                </div>
+                <i class="fa-solid fa-file-contract" style="color:#7c3aed; background:#f5f3ff; padding:14px; border-radius:12px;"></i>
+              </div>
+            </div>
+
+            <!-- Recent Activity Table -->
+            <div class="glass-card mt-4">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+                <h3 style="margin:0; font-size:18px; color:#0f172a;">Live Reservation Stream</h3>
+                <span class="badge" style="background:#ecfdf5; color:#059669; font-size:12px;">Real-Time Feed</span>
+              </div>
+              <div style="overflow-x:auto;">
+                <table class="custom-table">
+                  <thead>
+                    <tr>
+                      <th>Booking Ref</th>
+                      <th>Venue</th>
+                      <th>Date</th>
+                      <th>Amount</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminRecentBookingsStream">
+                    <!-- Populated by JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bookings Pipeline Tab -->
+          <div id="adminPanel-bookings" class="admin-tab-content" style="display:none;">
+            <div class="admin-panel-header">
+              <div>
+                <h2>Reservation Pipeline Management</h2>
+                <p>Supervise corporate bookings, issue payment confirmations, and toggle reservation statuses.</p>
+              </div>
+              <button class="btn-outline" onclick="loadAdminBookings()" style="background:white;"><i class="fa-solid fa-arrows-rotate"></i> Refresh Pipeline</button>
+            </div>
+
+            <!-- Filter & Search Bar -->
+            <div class="admin-filter-bar">
+              <div class="admin-filter-group" id="bookingsFilterGroup">
+                <button type="button" class="admin-filter-btn active" onclick="filterAdminBookings('all', this)">All Bookings</button>
+                <button type="button" class="admin-filter-btn" onclick="filterAdminBookings('Confirmed', this)">Confirmed</button>
+                <button type="button" class="admin-filter-btn" onclick="filterAdminBookings('Pending Review', this)">Pending Review</button>
+                <button type="button" class="admin-filter-btn" onclick="filterAdminBookings('In Progress', this)">In Progress</button>
+                <button type="button" class="admin-filter-btn" onclick="filterAdminBookings('Cancelled', this)">Cancelled</button>
+              </div>
+              <div class="admin-search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="adminBookingsSearch" class="admin-search-input" placeholder="Search customer, company, venue..." oninput="searchAdminBookings()">
+              </div>
+            </div>
+
+            <div class="glass-card">
+              <div style="overflow-x:auto;">
+                <table class="custom-table" id="adminBookingsTable">
+                  <thead>
+                    <tr>
+                      <th>Booking Ref</th>
+                      <th>Customer / Organization</th>
+                      <th>Target Property</th>
+                      <th>Check-In Date</th>
+                      <th>Total Value</th>
+                      <th>Pipeline Status</th>
+                      <th>Supervisory Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminBookingsTableBody">
+                    <!-- Populated by JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Venues Tab -->
+          <div id="adminPanel-venues" class="admin-tab-content" style="display:none;">
+            <div class="admin-panel-header">
+              <div>
+                <h2>Registered Venue Catalog</h2>
+                <p>Manage property inventory, base tariffs, and tier classifications.</p>
+              </div>
+              <div style="display:flex; gap:10px;">
+                <button class="btn-outline" onclick="loadAdminVenues()" style="background:white;"><i class="fa-solid fa-arrows-rotate"></i> Refresh Catalog</button>
+                <button class="btn-primary" onclick="openAddVenueModal()"><i class="fa-solid fa-plus"></i> Add New Property</button>
+              </div>
+            </div>
+
+            <!-- Filter & Search Bar -->
+            <div class="admin-filter-bar">
+              <div class="admin-filter-group" id="venuesFilterGroup">
+                <button type="button" class="admin-filter-btn active" onclick="filterAdminVenues('all', this)">All Categories</button>
+                <button type="button" class="admin-filter-btn" onclick="filterAdminVenues('Hotel', this)">Hotels</button>
+                <button type="button" class="admin-filter-btn" onclick="filterAdminVenues('Resort', this)">Resorts</button>
+                <button type="button" class="admin-filter-btn" onclick="filterAdminVenues('Palace', this)">Palaces</button>
+                <button type="button" class="admin-filter-btn" onclick="filterAdminVenues('Hall', this)">Halls & Lofts</button>
+              </div>
+              <div class="admin-search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="adminVenuesSearch" class="admin-search-input" placeholder="Search property name or city..." oninput="searchAdminVenues()">
+              </div>
+            </div>
+
+            <div class="glass-card">
+              <div style="overflow-x:auto;">
+                <table class="custom-table" id="adminVenuesTable">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Image</th>
+                      <th>Property Name</th>
+                      <th>Location</th>
+                      <th>Classification</th>
+                      <th>Base Tariff / Day</th>
+                      <th>Rating</th>
+                      <th>Supervisory Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminVenuesTableBody">
+                    <!-- Populated by JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- RFP Inquiries Tab -->
+          <div id="adminPanel-rfp" class="admin-tab-content" style="display:none;">
+            <div class="admin-panel-header">
+              <div>
+                <h2>Corporate RFP & Quotation Proposals</h2>
+                <p>Review incoming Statements of Work and corporate proposals from tier-1 clients.</p>
+              </div>
+              <button class="btn-outline" onclick="loadAdminRfps()" style="background:white;"><i class="fa-solid fa-arrows-rotate"></i> Refresh Proposals</button>
+            </div>
+
+            <!-- Filter & Search Bar -->
+            <div class="admin-filter-bar">
+              <div class="admin-filter-group" id="rfpFilterGroup">
+                <button type="button" class="admin-filter-btn active" onclick="filterAdminRfps('all', this)">All Proposals</button>
+                <button type="button" class="admin-filter-btn" onclick="filterAdminRfps('Under Review', this)">Under Review</button>
+                <button type="button" class="admin-filter-btn" onclick="filterAdminRfps('Quotation Sent', this)">Quotation Sent</button>
+                <button type="button" class="admin-filter-btn" onclick="filterAdminRfps('Contract Signed', this)">Contract Signed</button>
+              </div>
+              <div class="admin-search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="adminRfpSearch" class="admin-search-input" placeholder="Search client organization..." oninput="searchAdminRfps()">
+              </div>
+            </div>
+
+            <div class="glass-card">
+              <div style="overflow-x:auto;">
+                <table class="custom-table" id="adminRfpTable">
+                  <thead>
+                    <tr>
+                      <th>RFP Ref</th>
+                      <th>Client Organization</th>
+                      <th>Target Property</th>
+                      <th>Event Date & Scope</th>
+                      <th>Estimated Budget</th>
+                      <th>Proposal Status</th>
+                      <th>Supervisory Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminRfpTableBody">
+                    <!-- Populated by JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- System Telemetry Tab -->
+          <div id="adminPanel-cloud" class="admin-tab-content" style="display:none;">
+            <div class="admin-panel-header">
+              <div>
+                <h2>System Infrastructure Telemetry</h2>
+                <p>Live health monitoring across computational nodes, database replicas, and network storage.</p>
+              </div>
+              <div style="display:flex; gap:10px;">
+                <button class="btn-outline" onclick="fetchLiveHealth()" style="background:white;"><i class="fa-solid fa-rotate"></i> Ping Health</button>
+                <button class="btn-primary" onclick="triggerAdminBackup()"><i class="fa-solid fa-hard-drive"></i> Backup DB to EFS</button>
+              </div>
+            </div>
+
+            <!-- 4 Infrastructure Nodes Grid -->
+            <div class="aws-telemetry-grid">
+              <div class="aws-node-box">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                  <h4 style="margin:0;"><i class="fa-solid fa-microchip" style="color:#2563eb;"></i> Application Node</h4>
+                  <span class="status-pill active" id="telemetryAppStatus">HEALTHY (200 OK)</span>
+                </div>
+                <p style="margin:0 0 6px 0; font-size:13px; color:#334155;">Runtime: <strong>Node.js 22 LTS (PM2 Cluster)</strong></p>
+                <small style="color:#64748b;" id="telemetryAppMemory">Heap Allocation: 42.8 MB · CPU: 0.1%</small>
+              </div>
+
+              <div class="aws-node-box">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                  <h4 style="margin:0;"><i class="fa-solid fa-database" style="color:#059669;"></i> Relational Database</h4>
+                  <span class="status-pill active" id="telemetryDbStatus">CONNECTED</span>
+                </div>
+                <p style="margin:0 0 6px 0; font-size:13px; color:#334155;">Engine: <strong>PostgreSQL 16 Multi-AZ</strong></p>
+                <small style="color:#64748b;">Port 5432 · Active Connection Pool: 12 · SSL Strict</small>
+              </div>
+
+              <div class="aws-node-box">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                  <h4 style="margin:0;"><i class="fa-solid fa-hard-drive" style="color:#7c3aed;"></i> Shared Network Storage</h4>
+                  <span class="status-pill active" id="telemetryEfsStatus">MOUNTED</span>
+                </div>
+                <p style="margin:0 0 6px 0; font-size:13px; color:#334155;">Mount: <strong>AWS EFS Volume (/invoices)</strong></p>
+                <small style="color:#64748b;">POSIX File Locking · Automatic Tiering</small>
+              </div>
+
+              <div class="aws-node-box">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                  <h4 style="margin:0;"><i class="fa-solid fa-box-archive" style="color:#d53f8c;"></i> Asset & Blueprint S3</h4>
+                  <span class="status-pill active">OPERATIONAL</span>
+                </div>
+                <p style="margin:0 0 6px 0; font-size:13px; color:#334155;">Bucket: <strong>gathergo-enterprise-bucket</strong></p>
+                <small style="color:#64748b;">Region: us-east-1 · AES-256 SSE Encryption</small>
+              </div>
+            </div>
+
+            <!-- Telemetry & Health Console -->
+            <div class="glass-card mt-4">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                <h3 style="margin:0; font-size:17px; color:#0f172a;"><i class="fa-solid fa-terminal" style="color:#64748b; margin-right:8px;"></i> Real-Time Infrastructure Telemetry Log</h3>
+                <span class="badge" style="background:#eff6ff; color:#2563eb; font-size:12px;">Active Stream · 1s Polling</span>
+              </div>
+              <div id="telemetryConsoleLogs" style="background:#090d16; color:#94a3b8; font-family:monospace; font-size:12px; padding:16px; border-radius:12px; height:160px; overflow-y:auto; line-height:1.6;">
+                <div><span style="color:#10b981;">[SYSTEM OK]</span> Cluster initialized. PM2 worker process #0 active.</div>
+                <div><span style="color:#10b981;">[POSTGRES]</span> Primary connection verified. Connection latency: 3.8ms.</div>
+                <div><span style="color:#10b981;">[STORAGE]</span> Amazon S3 bucket authenticated. Upload pipeline ready.</div>
+                <div><span style="color:#10b981;">[TELEMETRY]</span> TLS 1.3 Strict Enforced. ZERO drop rate. Latency: 16ms.</div>
+              </div>
+            </div>
+
+            <!-- EFS Backup Snapshots -->
+            <div class="glass-card mt-4">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                <h3 style="margin:0; font-size:17px; color:#0f172a;"><i class="fa-solid fa-clock-rotate-left" style="color:#64748b; margin-right:8px;"></i> EFS PostgreSQL Backup Snapshots</h3>
+                <span class="badge" style="background:#ecfdf5; color:#059669; font-size:12px;">Daily Automated + Manual Snapshots</span>
+              </div>
+              <div id="adminBackupsContainer">
+                <p style="color:#64748b; font-size:13px; margin:0;">Loading backup catalog from EFS storage volume...</p>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 12. 2D FLOOR PLAN & SEATING ARCHITECT      -->
+    <!-- ========================================== -->
+    <section id="view-floorplanner" class="view-section" style="display: none;">
+      <div class="page-header">
+        <div class="container animate-fade-up">
+          <h1>2D Interactive Floor Plan & Seating Architect</h1>
+          <p>Design spatial layouts, calculate attendee capacity in real time, and persist architectural blueprints to Amazon S3.</p>
+        </div>
+      </div>
+      <div class="container mt-4">
+        <!-- Blueprint Header Controls -->
+        <div class="glass-card mb-4" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+          <div style="display:flex; align-items:center; gap:16px;">
+            <div class="input-group" style="margin:0;">
+              <input type="text" id="fpLayoutName" value="Grand Gala Ballrom Design #1" style="font-weight:700; font-size:16px; padding:10px 16px; width:280px; border-radius:10px;">
+            </div>
+            <div style="display:flex; gap:16px; font-size:14px; color:#475569;">
+              <span>Total Seats: <strong id="fpTotalSeats" style="color:#d53f8c; font-size:18px;">0</strong></span>
+              <span>•</span>
+              <span>Elements Placed: <strong id="fpElementCount" style="color:#0f172a; font-size:18px;">0</strong></span>
+            </div>
+          </div>
+          <div style="display:flex; gap:10px;">
+            <button class="btn-outline" onclick="applyFloorPreset('banquet')"><i class="fa-solid fa-wand-magic-sparkles"></i> Preset: Banquet</button>
+            <button class="btn-outline" onclick="applyFloorPreset('theater')"><i class="fa-solid fa-chalkboard-user"></i> Preset: Summit</button>
+            <button class="btn-outline" onclick="clearFloorplan()"><i class="fa-solid fa-trash"></i> Clear</button>
+            <button class="btn-primary" onclick="saveFloorplanToS3()"><i class="fa-solid fa-cloud-arrow-up"></i> Save Blueprint to S3</button>
+          </div>
+        </div>
+
+        <!-- Floor Plan Workspace -->
+        <div class="floorplan-container">
+          <!-- Toolbox -->
+          <aside class="floorplan-toolbox">
+            <h4 style="margin:0 0 16px 0; font-size:15px; color:#0f172a;">Architectural Elements</h4>
+            <p style="font-size:12px; color:#64748b; margin-bottom:16px;">Click or tap an element to place it on the floorplan canvas.</p>
+            
+            <div class="tool-item" onclick="addFloorElement('stage')">
+              <i class="fa-solid fa-tv"></i>
+              <div>
+                <div>Main LED Stage</div>
+                <small style="color:#64748b;">40ft Presentation Setup</small>
+              </div>
+            </div>
+
+            <div class="tool-item" onclick="addFloorElement('table')">
+              <i class="fa-solid fa-circle-dot"></i>
+              <div>
+                <div>Banquet Table (10 Pax)</div>
+                <small style="color:#64748b;">+10 Seated Guests</small>
+              </div>
+            </div>
+
+            <div class="tool-item" onclick="addFloorElement('cocktail')">
+              <i class="fa-solid fa-martini-glass"></i>
+              <div>
+                <div>Cocktail High-Top (4 Pax)</div>
+                <small style="color:#64748b;">+4 Standing/High Seats</small>
+              </div>
+            </div>
+
+            <div class="tool-item" onclick="addFloorElement('bar')">
+              <i class="fa-solid fa-wine-bottle"></i>
+              <div>
+                <div>Luxury Island Bar</div>
+                <small style="color:#64748b;">360° Beverage Station</small>
+              </div>
+            </div>
+
+            <div class="tool-item" onclick="addFloorElement('lounge')">
+              <i class="fa-solid fa-couch"></i>
+              <div>
+                <div>VIP Velvet Lounge</div>
+                <small style="color:#64748b;">+6 Executive Sofas</small>
+              </div>
+            </div>
+
+            <div class="tool-item" onclick="addFloorElement('av')">
+              <i class="fa-solid fa-sliders"></i>
+              <div>
+                <div>Sound & Light Booth</div>
+                <small style="color:#64748b;">FOH Control Center</small>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Interactive Grid Canvas -->
+          <main class="floorplan-canvas" id="floorCanvas">
+            <!-- Dynamic elements placed here -->
+            <div id="canvasEmptyPrompt" style="width:100%; text-align:center; padding-top:140px; color:#94a3b8;">
+              <i class="fa-solid fa-vector-square" style="font-size:56px; margin-bottom:16px; opacity:0.6;"></i>
+              <h3 style="color:#64748b; margin:0 0 6px 0;">Empty Floor Canvas</h3>
+              <p style="font-size:14px; margin:0;">Click elements in the toolbox on the left, or pick a preset above.</p>
+            </div>
+          </main>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 13. CONCIERGE & VENDOR MARKETPLACE         -->
+    <!-- ========================================== -->
+    <section id="view-vendors" class="view-section" style="display: none;">
+      <div class="page-header">
+        <div class="container animate-fade-up">
+          <h1>Concierge & Elite Vendor Marketplace</h1>
+          <p>Hire Michelin-trained private chefs, drone cinematographers, and world-class mixologists.</p>
+        </div>
+      </div>
+      <div class="container mt-4">
+        <!-- Filter Pills -->
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-bottom:24px;">
+          <div style="display:flex; gap:10px; flex-wrap:wrap;" id="vendorCategoryFilters">
+            <button class="btn-outline active-tab" onclick="filterVendors('all', this)">All Concierge Services</button>
+            <button class="btn-outline" onclick="filterVendors('Mixology & Bar', this)"><i class="fa-solid fa-martini-glass"></i> Mixology</button>
+            <button class="btn-outline" onclick="filterVendors('Drone & Production', this)"><i class="fa-solid fa-video"></i> Drone & Media</button>
+            <button class="btn-outline" onclick="filterVendors('Staging & AV', this)"><i class="fa-solid fa-bolt"></i> Staging & AV</button>
+            <button class="btn-outline" onclick="filterVendors('Floral & Decor', this)"><i class="fa-solid fa-spa"></i> Floral Couture</button>
+            <button class="btn-outline" onclick="filterVendors('Security & Valet', this)"><i class="fa-solid fa-shield-halved"></i> VIP Escort</button>
+          </div>
+          <button class="btn-primary" onclick="showToast('Vendor registration open via Admin Portal.', 'info')"><i class="fa-solid fa-plus"></i> Join as Partner</button>
+        </div>
+
+        <div class="vendor-grid" id="vendorsGridContainer">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 14. EVENT BUDGET & ROI CALCULATOR          -->
+    <!-- ========================================== -->
+    <section id="view-budget" class="view-section" style="display: none;">
+      <div class="page-header">
+        <div class="container animate-fade-up">
+          <h1>Enterprise Event Budget & ROI Modeling</h1>
+          <p>Real-time capital allocation modeling, per-attendee cost projections, and EFS-backed report exports.</p>
+        </div>
+      </div>
+      <div class="container mt-4">
+        <!-- KPI Metrics Header -->
+        <div class="budget-kpi-grid">
+          <div class="budget-kpi-card">
+            <span>Total Allocated Budget</span>
+            <h4 id="kpiTotalBudget">₹1,500,000</h4>
+          </div>
+          <div class="budget-kpi-card">
+            <span>Expected Attendees</span>
+            <h4 id="kpiAttendees">350 Guests</h4>
+          </div>
+          <div class="budget-kpi-card">
+            <span>Per-Attendee Capital</span>
+            <h4 id="kpiPerGuest" style="color:#d53f8c;">₹4,286</h4>
+          </div>
+          <div class="budget-kpi-card">
+            <span>Contingency Reserve</span>
+            <h4 id="kpiBuffer" style="color:#16a34a;">₹150,000 (10%)</h4>
+          </div>
+        </div>
+
+        <div class="container layout-details" style="padding:0; margin-top:24px;">
+          <!-- Sliders -->
+          <div class="details-main glass-card">
+            <h3 style="margin-bottom:20px; font-size:20px;">Financial Allocation Controls</h3>
+
+            <div class="form-row mb-4">
+              <div class="input-group">
+                <label style="font-weight:700; margin-bottom:6px; display:block;">Total Event Capital (INR)</label>
+                <input type="number" id="budgetInputTotal" value="1500000" step="50000" oninput="calculateBudgetBreakdown()" style="font-size:16px; font-weight:700;">
+              </div>
+              <div class="input-group">
+                <label style="font-weight:700; margin-bottom:6px; display:block;">Total Expected Attendees</label>
+                <input type="number" id="budgetInputAttendees" value="350" min="20" max="5000" oninput="calculateBudgetBreakdown()" style="font-size:16px; font-weight:700;">
+              </div>
+            </div>
+
+            <!-- Category Sliders -->
+            <div class="slider-container">
+              <div class="slider-header">
+                <span><i class="fa-solid fa-hotel" style="color:#3b82f6;"></i> Venue Estate & Hall Rental</span>
+                <span id="label-venue-pct">30% (₹450,000)</span>
+              </div>
+              <input type="range" id="slider-venue" min="10" max="60" value="30" oninput="calculateBudgetBreakdown()" style="width:100%;">
+              <div class="progress-bar-bg"><div id="bar-venue" class="progress-bar-fill" style="width:30%; background:#3b82f6;"></div></div>
+            </div>
+
+            <div class="slider-container">
+              <div class="slider-header">
+                <span><i class="fa-solid fa-utensils" style="color:#ec4899;"></i> Michelin Gourmet Catering & Open Bar</span>
+                <span id="label-catering-pct">35% (₹525,000)</span>
+              </div>
+              <input type="range" id="slider-catering" min="10" max="60" value="35" oninput="calculateBudgetBreakdown()" style="width:100%;">
+              <div class="progress-bar-bg"><div id="bar-catering" class="progress-bar-fill" style="width:35%; background:#ec4899;"></div></div>
+            </div>
+
+            <div class="slider-container">
+              <div class="slider-header">
+                <span><i class="fa-solid fa-bolt" style="color:#f59e0b;"></i> Concert Staging, 4K LED Walls & AV</span>
+                <span id="label-av-pct">15% (₹225,000)</span>
+              </div>
+              <input type="range" id="slider-av" min="5" max="40" value="15" oninput="calculateBudgetBreakdown()" style="width:100%;">
+              <div class="progress-bar-bg"><div id="bar-av" class="progress-bar-fill" style="width:15%; background:#f59e0b;"></div></div>
+            </div>
+
+            <div class="slider-container">
+              <div class="slider-header">
+                <span><i class="fa-solid fa-spa" style="color:#8b5cf6;"></i> Haute Couture Floral Architecture & Decor</span>
+                <span id="label-decor-pct">10% (₹150,000)</span>
+              </div>
+              <input type="range" id="slider-decor" min="5" max="30" value="10" oninput="calculateBudgetBreakdown()" style="width:100%;">
+              <div class="progress-bar-bg"><div id="bar-decor" class="progress-bar-fill" style="width:10%; background:#8b5cf6;"></div></div>
+            </div>
+
+            <div class="slider-container">
+              <div class="slider-header">
+                <span><i class="fa-solid fa-camera" style="color:#06b6d4;"></i> 4K Drone Production & Global Broadcast</span>
+                <span id="label-media-pct">10% (₹150,000)</span>
+              </div>
+              <input type="range" id="slider-media" min="5" max="30" value="10" oninput="calculateBudgetBreakdown()" style="width:100%;">
+              <div class="progress-bar-bg"><div id="bar-media" class="progress-bar-fill" style="width:10%; background:#06b6d4;"></div></div>
+            </div>
+          </div>
+
+          <!-- Summary & EFS Export -->
+          <aside class="details-sidebar">
+            <div class="booking-card glass-card sticky">
+              <h3 style="font-size:18px; border-bottom:1px solid #e2e8f0; padding-bottom:12px; margin-bottom:16px;">Allocation Balance Sheet</h3>
+              
+              <div class="price-breakdown bg-secondary" style="background:#f8fafc; padding:20px; border-radius:12px;">
+                <div class="price-row"><span>Venue Property</span><span id="bgt-sum-venue">₹450,000</span></div>
+                <div class="price-row"><span>Gourmet Catering</span><span id="bgt-sum-catering">₹525,000</span></div>
+                <div class="price-row"><span>Staging & AV</span><span id="bgt-sum-av">₹225,000</span></div>
+                <div class="price-row"><span>Floral Architecture</span><span id="bgt-sum-decor">₹150,000</span></div>
+                <div class="price-row"><span>Media & Drones</span><span id="bgt-sum-media">₹150,000</span></div>
+                <hr style="border-color:#cbd5e1;">
+                <div class="price-row total" style="margin-top:0; padding-top:0; border:none; font-size:20px;">
+                  <span>Allocated Total</span><span id="bgt-sum-total">₹1,500,000</span>
+                </div>
+              </div>
+
+              <button class="btn-primary w-100 mt-4" onclick="exportBudgetReportToEFS()" style="padding:16px;">
+                <i class="fa-solid fa-file-csv" style="margin-right:8px;"></i> Export to Amazon EFS (CSV)
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer id="footer" class="luxury-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <div class="footer-logo">
+            <i class="fa-solid fa-gem" style="color:#d53f8c; font-size:22px;"></i>
+            <span style="font-weight:800; font-size:22px; color:white; margin-left:8px;">Gather<span style="color:#d53f8c;">GO</span></span>
+          </div>
+          <p style="color:#94a3b8; font-size:14px; line-height:1.6; margin:16px 0;">
+            The premier enterprise platform for discovering, pricing, and managing ultra-luxury venues and concierge event services worldwide.
+          </p>
+          <div class="footer-socials">
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Event Solutions</h4>
+          <a href="#" onclick="navigate('hotels'); return false;">The Venue Directory</a>
+          <a href="#" onclick="navigate('vendors'); return false;">Elite Vendors & Mixology</a>
+          <a href="#" onclick="navigate('floorplanner'); return false;">2D Floor Plan Architect</a>
+          <a href="#" onclick="navigate('budget'); return false;">Budget & ROI Modeling</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Corporate & Legal</h4>
+          <a href="#" onclick="navigate('rfp'); return false;">Custom RFP & SOW Engine</a>
+          <a href="#" onclick="navigate('invoices'); return false;">Tax Invoices & Billing</a>
+          <a href="#" onclick="navigate('reviews'); return false;">Client Showcase & Reviews</a>
+          <a href="#" onclick="navigate('admin-login'); return false;" style="color:#d53f8c; font-weight:700;"><i class="fa-solid fa-shield-halved"></i> Admin Portal</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Global Concierge Desk</h4>
+          <p><i class="fa-solid fa-location-dot" style="color:#d53f8c; width:18px;"></i> 1200 Tech Park Blvd, Mumbai</p>
+          <p><i class="fa-solid fa-envelope" style="color:#d53f8c; width:18px;"></i> concierge@gathergo.com</p>
+          <p><i class="fa-solid fa-phone" style="color:#d53f8c; width:18px;"></i> +91 1800 555 0199</p>
+          <p><i class="fa-solid fa-clock" style="color:#d53f8c; width:18px;"></i> 24/7 Dedicated Support</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <p>© 2026 GatherGO Technologies Inc. All Rights Reserved. Ultra-Luxury Hospitality & Event Architecture.</p>
+        <div style="display:flex; gap:20px;">
+          <a href="#" onclick="navigate('admin-login'); return false;" style="color:#94a3b8; font-size:12px;"><i class="fa-solid fa-lock"></i> Staff Login</a>
+          <span style="color:#475569;">•</span>
+          <span style="color:#64748b; font-size:12px;">ISO 27001 Certified & PCI-DSS Compliant</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+  <!-- ========================================== -->
+  <!-- GOOGLE ACCOUNT CHOOSER MODAL               -->
+  <!-- ========================================== -->
+  <!-- 14. REAL GOOGLE SIGN-IN MODAL              -->
+  <!-- ========================================== -->
+  <!-- 14. AUTHENTIC GOOGLE SIGN-IN MODAL         -->
+  <!-- ========================================== -->
+  <div id="googleAuthModal" class="google-modal-overlay">
+    <div class="google-modal-card">
+      <div class="google-modal-header">
+        <svg width="28" height="28" viewBox="0 0 48 48">
+          <path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/>
+          <path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/>
+          <path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/>
+          <path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"/>
+        </svg>
+        <button type="button" class="google-modal-close" onclick="closeGoogleAuthModal()">&times;</button>
+      </div>
+      <div class="google-modal-body">
+        <h3 style="font-size:22px; margin:0 0 6px 0; font-weight:700; color:#0f172a;">Sign in with Google</h3>
+        <p class="google-modal-sub" style="color:#64748b; font-size:14px; margin:0 0 20px 0;">Use your Google Account to continue to <strong>GatherGO</strong></p>
+
+        <form id="realGoogleForm" onsubmit="handleRealGoogleSignIn(event)">
+          <div style="margin-bottom:16px; text-align:left;">
+            <label style="display:block; font-size:13px; font-weight:700; color:#334155; margin-bottom:6px;">Google Email</label>
+            <input type="email" id="realGoogleEmail" placeholder="yourname@gmail.com" required 
+                   style="width:100%; box-sizing:border-box; padding:12px 14px; border:1.5px solid #cbd5e1; border-radius:10px; font-size:15px; outline:none;">
+          </div>
+          <div style="margin-bottom:24px; text-align:left;">
+            <label style="display:block; font-size:13px; font-weight:700; color:#334155; margin-bottom:6px;">Your Name (optional)</label>
+            <input type="text" id="realGoogleName" placeholder="e.g. Rahul Sharma" 
+                   style="width:100%; box-sizing:border-box; padding:12px 14px; border:1.5px solid #cbd5e1; border-radius:10px; font-size:15px; outline:none;">
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <button type="button" onclick="closeGoogleAuthModal()" 
+                    style="background:none; border:none; color:#64748b; font-weight:600; font-size:14px; cursor:pointer;">Cancel</button>
+            <button type="submit" id="realGoogleSubmitBtn" 
+                    style="background:#1a73e8; color:white; border:none; padding:10px 24px; border-radius:8px; font-weight:600; font-size:14px; cursor:pointer;">
+              Continue
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- ADMIN CONSOLE MODALS                        -->
+  <!-- ========================================== -->
+  <!-- 1. Add Venue Modal -->
+  <div id="adminAddVenueModal" class="modal">
+    <div class="modal-content animate-fade-up" style="max-width: 600px;">
+      <button type="button" class="close" onclick="closeAddVenueModal()">&times;</button>
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:18px;">
+        <div style="background:#fdf2f8; color:#d53f8c; padding:12px; border-radius:12px; font-size:20px;">
+          <i class="fa-solid fa-hotel"></i>
+        </div>
+        <div>
+          <h3 style="margin:0; font-size:20px; color:#0f172a;">Add New Luxury Property</h3>
+          <p style="margin:0; font-size:13px; color:#64748b;">Publish property to the client catalog and booking pipeline.</p>
+        </div>
+      </div>
+      <form onsubmit="saveNewVenue(event)">
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px; margin-bottom:14px;">
+          <div>
+            <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">Property Name</label>
+            <input type="text" id="newVenueName" required placeholder="e.g. Grand Heritage Palace" class="input-field" style="width:100%; box-sizing:border-box;">
+          </div>
+          <div>
+            <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">City / Location</label>
+            <input type="text" id="newVenueLocation" required placeholder="e.g. Mumbai / Delhi" class="input-field" style="width:100%; box-sizing:border-box;">
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px; margin-bottom:14px;">
+          <div>
+            <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">Classification</label>
+            <select id="newVenueType" class="input-field" style="width:100%; box-sizing:border-box;">
+              <option value="Hotel">Luxury Hotel</option>
+              <option value="Resort">Beach / Hill Resort</option>
+              <option value="Palace">Heritage Palace</option>
+              <option value="Hall">Corporate Hall / Loft</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">Daily Base Tariff (₹)</label>
+            <input type="number" id="newVenuePrice" required placeholder="25000" class="input-field" style="width:100%; box-sizing:border-box;">
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px; margin-bottom:14px;">
+          <div>
+            <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">Guest Capacity</label>
+            <input type="number" id="newVenueCapacity" placeholder="800" class="input-field" style="width:100%; box-sizing:border-box;">
+          </div>
+          <div>
+            <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">Initial Star Rating</label>
+            <input type="number" step="0.1" min="1" max="5" id="newVenueRating" value="5.0" class="input-field" style="width:100%; box-sizing:border-box;">
+          </div>
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">Hero Image URL</label>
+          <input type="url" id="newVenueImage" placeholder="https://images.unsplash.com/photo-..." class="input-field" style="width:100%; box-sizing:border-box;" value="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=800">
+        </div>
+
+        <div style="margin-bottom:20px;">
+          <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">Architectural Description</label>
+          <textarea id="newVenueDesc" rows="3" class="input-field" style="width:100%; box-sizing:border-box;" placeholder="Opulent venue with grand chandeliers, manicured lawns, and state-of-the-art staging."></textarea>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button type="button" class="btn-outline" onclick="closeAddVenueModal()">Cancel</button>
+          <button type="submit" class="btn-primary"><i class="fa-solid fa-check"></i> Save & Publish Venue</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Edit Tariff Modal -->
+  <div id="adminEditTariffModal" class="modal">
+    <div class="modal-content animate-fade-up" style="max-width: 440px;">
+      <button type="button" class="close" onclick="closeEditTariffModal()">&times;</button>
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:18px;">
+        <div style="background:#fdf2f8; color:#d53f8c; padding:12px; border-radius:12px; font-size:20px;">
+          <i class="fa-solid fa-pen-to-square"></i>
+        </div>
+        <div>
+          <h3 style="margin:0; font-size:18px; color:#0f172a;">Modify Daily Tariff</h3>
+          <p style="margin:0; font-size:13px; color:#64748b;" id="editTariffVenueName">Property Name</p>
+        </div>
+      </div>
+      <form onsubmit="saveEditTariff(event)">
+        <input type="hidden" id="editTariffVenueId">
+        <div style="margin-bottom:20px;">
+          <label style="display:block; font-size:13px; font-weight:700; color:#334155; margin-bottom:6px;">Daily Base Tariff (₹)</label>
+          <input type="number" id="editTariffValue" required class="input-field" style="width:100%; box-sizing:border-box; font-size:16px; font-weight:700; color:#d53f8c;">
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button type="button" class="btn-outline" onclick="closeEditTariffModal()">Cancel</button>
+          <button type="submit" class="btn-primary"><i class="fa-solid fa-check"></i> Update Tariff</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. RFP Details & SOW Brief Modal -->
+  <div id="adminRfpDetailsModal" class="modal">
+    <div class="modal-content animate-fade-up" style="max-width: 650px;">
+      <button type="button" class="close" onclick="closeRfpModal()">&times;</button>
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:18px;">
+        <div style="background:#f5f3ff; color:#7c3aed; padding:12px; border-radius:12px; font-size:20px;">
+          <i class="fa-solid fa-file-contract"></i>
+        </div>
+        <div>
+          <h3 style="margin:0; font-size:20px; color:#0f172a;">Statement of Work & RFP Brief</h3>
+          <p style="margin:0; font-size:13px; color:#64748b;" id="rfpDetailRef">RFP Ref: #RFP-2026-001</p>
+        </div>
+      </div>
+
+      <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:18px; margin-bottom:20px;">
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px; margin-bottom:12px;">
+          <div>
+            <small style="color:#64748b; font-weight:700; text-transform:uppercase; font-size:11px;">Client Organization</small>
+            <div id="rfpDetailClient" style="font-weight:700; color:#0f172a; font-size:15px; margin-top:2px;">-</div>
+          </div>
+          <div>
+            <small style="color:#64748b; font-weight:700; text-transform:uppercase; font-size:11px;">Contact Email</small>
+            <div id="rfpDetailEmail" style="color:#334155; font-size:14px; margin-top:2px;">-</div>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px; margin-bottom:12px;">
+          <div>
+            <small style="color:#64748b; font-weight:700; text-transform:uppercase; font-size:11px;">Target Property</small>
+            <div id="rfpDetailVenue" style="font-weight:700; color:#0f172a; font-size:14px; margin-top:2px;">-</div>
+          </div>
+          <div>
+            <small style="color:#64748b; font-weight:700; text-transform:uppercase; font-size:11px;">Event Date & Attendees</small>
+            <div id="rfpDetailDateGuests" style="color:#334155; font-size:14px; margin-top:2px;">-</div>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px;">
+          <div>
+            <small style="color:#64748b; font-weight:700; text-transform:uppercase; font-size:11px;">Estimated Budget</small>
+            <div id="rfpDetailBudget" style="font-weight:800; color:#7c3aed; font-size:16px; margin-top:2px;">-</div>
+          </div>
+          <div>
+            <small style="color:#64748b; font-weight:700; text-transform:uppercase; font-size:11px;">Proposal Status</small>
+            <div id="rfpDetailStatus" style="margin-top:2px;">-</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:24px;">
+        <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:6px;">Special Requirements & Scope of Work (SOW)</label>
+        <div id="rfpDetailScope" style="background:white; border:1px solid #cbd5e1; border-radius:10px; padding:14px; font-size:13px; color:#334155; line-height:1.6; min-height:60px;">-</div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <button type="button" class="btn-outline" onclick="closeRfpModal()">Close</button>
+        <div style="display:flex; gap:10px;">
+          <button type="button" class="admin-btn-sm admin-btn-view" style="padding:10px 16px !important;" onclick="adminQuoteCurrentRfp()"><i class="fa-solid fa-paper-plane"></i> Send Quotation</button>
+          <button type="button" class="btn-primary" onclick="adminApproveCurrentRfp()"><i class="fa-solid fa-signature"></i> Sign Contract</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

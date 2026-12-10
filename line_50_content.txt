@@ -1,0 +1,154 @@
+Created At: 2026-10-30T12:32:26+05:30
+Completed At: 2026-10-30T12:32:27+05:30
+Showing lines 100-250 of 737
+100:     <!-- ========================================== -->
+101:     <!-- 2. HOME / OVERVIEW PAGE                    -->
+102:     <!-- ========================================== -->
+103:     <section id="view-home" class="view-section" style="display: none;">
+104:       <!-- Hero Header -->
+105:       <header class="hero-section">
+106:         <div class="hero-overlay"></div>
+107:         <div class="hero-content">
+108:           <span class="badge">Voted #1 Premium Booking Engine 2026</span>
+109:           <h1>Architecting Unforgettable Corporate & Private Experiences</h1>
+110:           <div class="hero-divider"></div>
+111:           <p>Discover, compare, and instantly reserve elite venues and world-class vendors through our state-of-the-art platform.</p>
+112:           
+113:         </div>
+114:       </header>
+115: 
+116:       <!-- Stats Section -->
+117:       <section class="section stats-section" style="background:white; border-bottom:1px solid #f1f5f9;">
+118:         <div class="container grid" style="grid-template-columns: repeat(4, 1fr); text-align:center;">
+119:           <div class="stat-item animate-fade-up">
+120:             <h2 style="font-size:40px; color:#d53f8c; margin-bottom:5px;">2,400+</h2>
+121:             <p style="color:#64748b; font-weight:600;">Premium Venues</p>
+122:           </div>
+123:           <div class="stat-item animate-fade-up delay-1">
+124:             <h2 style="font-size:40px; color:#d53f8c; margin-bottom:5px;">1.2M</h2>
+125:             <p style="color:#64748b; font-weight:600;">Guests Hosted</p>
+126:           </div>
+127:           <div class="stat-item animate-fade-up delay-2">
+128:             <h2 style="font-size:40px; color:#d53f8c; margin-bottom:5px;">150+</h2>
+129:             <p style="color:#64748b; font-weight:600;">Certified Planners</p>
+130:           </div>
+131:           <div class="stat-item animate-fade-up delay-3">
+132:             <h2 style="font-size:40px; color:#d53f8c; margin-bottom:5px;">4.9/5</h2>
+133:             <p style="color:#64748b; font-weight:600;">Average Rating</p>
+134:           </div>
+135:         </div>
+136:       </section>
+137: 
+138:       <!-- Featured Venues -->
+139:       <section class="section container">
+140:         <div class="section-header text-center animate-fade-up">
+141:           <h2>Hand-Selected Premium Venues</h2>
+142:           <p>We rigorously vet every property to ensure compliance with our luxury standards.</p>
+143:         </div>
+144:         <div class="grid featured-grid" id="homeFeaturedGrid">
+145:           <!-- Populated by JS -->
+146:         </div>
+147:         <div class="text-center mt-4">
+148:           <button class="btn-outline" onclick="navigate('hotels')" style="padding:16px 40px;">Explore Full Catalog <i class="fa-solid fa-arrow-right"></i></button>
+149:         </div>
+150:       </section>
+151: 
+152:       <!-- Why Choose Us -->
+153:       <section class="section" style="background:#f8fafc;">
+154:         <div class="container">
+155:           <div class="grid" style="grid-template-columns: 1fr 1fr; align-items:center; gap:60px;">
+156:             <div class="animate-fade-up">
+157:               <h2>Enterprise-Grade Booking Infrastructure</h2>
+158:               <p style="font-size:18px; color:#64748b; margin-bottom:24px;">GatherGO wasn't just built for consumers. It was engineered for high-scale event architecture.</p>
+159:               
+160:               <ul style="list-style:none; padding:0; margin:0;">
+161:                 <li style="display:flex; align-items:flex-start; margin-bottom:20px;">
+162:                   <i class="fa-solid fa-check-circle" style="color:#d53f8c; font-size:24px; margin-right:16px;"></i>
+163:                   <div>
+164:                     <h4 style="margin:0 0 4px 0;">Real-Time Availability Engine</h4>
+165:                     <p style="margin:0; color:#64748b; font-size:15px;">Our proprietary API syncs with property management systems to ensure 100% accurate booking dates.</p>
+166:                   </div>
+167:                 </li>
+168:                 <li style="display:flex; align-items:flex-start; margin-bottom:20px;">
+169:                   <i class="fa-solid fa-shield-halved" style="color:#d53f8c; font-size:24px; margin-right:16px;"></i>
+170:                   <div>
+171:                     <h4 style="margin:0 0 4px 0;">Secure Transaction Escrow</h4>
+172:                     <p style="margin:0; color:#64748b; font-size:15px;">Payments are held in secure escrow until your event successfully concludes, ensuring zero financial risk.</p>
+173:                   </div>
+174:                 </li>
+175:               </ul>
+176:             </div>
+177:             <div class="animate-fade-up delay-1">
+178:               <img src="assets/corporate_event.png" alt="Corporate Event" style="width:100%; border-radius:24px; box-shadow:0 20px 40px rgba(0,0,0,0.1);">
+179:             </div>
+180:           </div>
+181:         </div>
+182:       </section>
+183:     </section>
+184: 
+185: 
+186:     <!-- ========================================== -->
+187:     <!-- 3. VENUES DIRECTORY PAGE                   -->
+188:     <!-- ========================================== -->
+189:     <section id="view-hotels" class="view-section" style="display: none;">
+190:       <div class="page-header">
+191:         <div class="container animate-fade-up">
+192:           <h1>The Venue Directory</h1>
+193:           <p>Use our advanced algorithmic filters to pinpoint your exact requirements.</p>
+194:         </div>
+195:       </div>
+196:       
+197:       <div class="container layout-sidebar">
+198:         <!-- Advanced Filters -->
+199:         <aside class="sidebar glass-card animate-fade-up">
+200:           <h3>Advanced Filters</h3>
+201:           
+202:           <div class="filter-group">
+203:             <label>Geographic Region</label>
+204:             <select id="locationFilter" onchange="filterVenues()">
+205:               <option value="all">Global (All Locations)</option>
+206:               <option value="Mumbai">Mumbai, India</option>
+207:               <option value="Delhi">Delhi, India</option>
+208:               <option value="Goa">Goa, India</option>
+209:               <option value="Bangalore">Bangalore, India</option>
+210:             </select>
+211:           </div>
+212:           
+213:           <div class="filter-group">
+214:             <label>Venue Classification</label>
+215:             <select id="typeFilter" onchange="filterVenues()">
+216:               <option value="all">All Types</option>
+217:               <option value="Hotel">Luxury Hotel</option>
+218:               <option value="Resort">Beach/Nature Resort</option>
+219:               <option value="Palace">Heritage Palace</option>
+220:               <option value="Hall">Corporate Hall</option>
+221:             </select>
+222:           </div>
+223: 
+224:           <div class="filter-group">
+225:             <label>Maximum Daily Budget</label>
+226:             <input type="range" id="priceFilter" min="5000" max="50000" step="1000" value="50000" oninput="updatePriceLabel(); filterVenues();">
+227:             <div class="price-labels">
+228:               <span>₹5K</span>
+229:               <span id="currentPriceLabel">₹50K+</span>
+230:             </div>
+231:           </div>
+232: 
+233:           <div class="filter-group">
+234:             <label>Required Amenities</label>
+235:             <div class="checkbox-group">
+236:               <label><input type="checkbox" class="amenity-filter" value="Pool" onchange="filterVenues()"> Olympic Pool</label>
+237:               <label><input type="checkbox" class="amenity-filter" value="Wifi" onchange="filterVenues()"> Enterprise Fiber Wifi</label>
+238:               <label><input type="checkbox" class="amenity-filter" value="Catering" onchange="filterVenues()"> Executive Catering</label>
+239:               <label><input type="checkbox" class="amenity-filter" value="Parking" onchange="filterVenues()"> Valet Fleet Parking</label>
+240:               <label><input type="checkbox" class="amenity-filter" value="AC" onchange="filterVenues()"> Climate Control</label>
+241:             </div>
+242:           </div>
+243:         </aside>
+244:         
+245:         <!-- Results Grid -->
+246:         <main class="venues-content animate-fade-up delay-1">
+247:           <div class="results-meta" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+248:             <p style="font-size:18px; font-weight:600;">Showing <span id="venueCount" style="color:#d53f8c;">0</span> available properties</p>
+249:             <select style="padding:10px; border-radius:8px; border:1px solid #e2e8f0; font-family:inherit;">
+250:               <option>Sort by: Highly Rated</option>

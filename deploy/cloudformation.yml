@@ -1,0 +1,309 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'GatherGO Enterprise - Automated 1-Click Cloud Infrastructure (EC2, EBS, RDS, S3, EFS, VPC)'
+
+Parameters:
+  DbPassword:
+    Type: String
+    NoEcho: true
+    Default: 'GatherGoSecure2026!'
+    Description: 'Master password for Amazon RDS PostgreSQL (min 8 characters).'
+
+  InstanceType:
+    Type: String
+    Default: 't3.small'
+    AllowedValues: ['t3.micro', 't3.small', 't3.medium', 't4g.small']
+    Description: 'EC2 instance compute size.'
+
+Resources:
+  # ==========================================
+  # 1. NETWORKING (VPC & SUBNETS)
+  # ==========================================
+  GatherGoVPC:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.0.0.0/16
+      EnableDnsSupport: true
+      EnableDnsHostnames: true
+      Tags:
+        - Key: Name
+          Value: GatherGO-VPC
+
+  InternetGateway:
+    Type: AWS::EC2::InternetGateway
+    Properties:
+      Tags:
+        - Key: Name
+          Value: GatherGO-IGW
+
+  AttachGateway:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties:
+      VpcId: !Ref GatherGoVPC
+      InternetGatewayId: !Ref InternetGateway
+
+  PublicSubnet:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref GatherGoVPC
+      CidrBlock: 10.0.1.0/24
+      AvailabilityZone: !Select [0, !GetAZs '']
+      MapPublicIpOnLaunch: true
+      Tags:
+        - Key: Name
+          Value: GatherGO-Public-Subnet
+
+  PrivateSubnet1:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref GatherGoVPC
+      CidrBlock: 10.0.10.0/24
+      AvailabilityZone: !Select [0, !GetAZs '']
+      Tags:
+        - Key: Name
+          Value: GatherGO-Private-Subnet-1
+
+  PrivateSubnet2:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref GatherGoVPC
+      CidrBlock: 10.0.20.0/24
+      AvailabilityZone: !Select [1, !GetAZs '']
+      Tags:
+        - Key: Name
+          Value: GatherGO-Private-Subnet-2
+
+  PublicRouteTable:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId: !Ref GatherGoVPC
+
+  PublicRoute:
+    Type: AWS::EC2::Route
+    DependsOn: AttachGateway
+    Properties:
+      RouteTableId: !Ref PublicRouteTable
+      DestinationCidrBlock: 0.0.0.0/0
+      GatewayId: !Ref InternetGateway
+
+  SubnetRouteTableAssoc:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref PublicSubnet
+      RouteTableId: !Ref PublicRouteTable
+
+  # ==========================================
+  # 2. SECURITY GROUPS
+  # ==========================================
+  EC2SecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: 'Allow HTTP from internet and internal VPC traffic'
+      VpcId: !Ref GatherGoVPC
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 80
+          ToPort: 80
+          CidrIp: 0.0.0.0/0
+        - IpProtocol: tcp
+          FromPort: 22
+          ToPort: 22
+          CidrIp: 0.0.0.0/0
+      Tags:
+        - Key: Name
+          Value: GatherGO-EC2-SG
+
+  RDSSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: 'Allow PostgreSQL inbound strictly from EC2'
+      VpcId: !Ref GatherGoVPC
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 5432
+          ToPort: 5432
+          SourceSecurityGroupId: !Ref EC2SecurityGroup
+      Tags:
+        - Key: Name
+          Value: GatherGO-RDS-SG
+
+  EFSSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: 'Allow NFS inbound strictly from EC2'
+      VpcId: !Ref GatherGoVPC
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 2049
+          ToPort: 2049
+          SourceSecurityGroupId: !Ref EC2SecurityGroup
+      Tags:
+        - Key: Name
+          Value: GatherGO-EFS-SG
+
+  # ==========================================
+  # 3. AMAZON S3 BUCKET
+  # ==========================================
+  GatherGoS3Bucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+
+  # ==========================================
+  # 4. AMAZON EFS FILE SYSTEM
+  # ==========================================
+  GatherGoEFS:
+    Type: AWS::EFS::FileSystem
+    Properties:
+      Encrypted: true
+      PerformanceMode: generalPurpose
+      FileSystemTags:
+        - Key: Name
+          Value: GatherGO-EFS
+
+  EFSMountTarget:
+    Type: AWS::EFS::MountTarget
+    Properties:
+      FileSystemId: !Ref GatherGoEFS
+      SubnetId: !Ref PublicSubnet
+      SecurityGroups:
+        - !Ref EFSSecurityGroup
+
+  # ==========================================
+  # 5. AMAZON RDS (POSTGRESQL)
+  # ==========================================
+  DBSubnetGroup:
+    Type: AWS::RDS::DBSubnetGroup
+    Properties:
+      DBSubnetGroupDescription: 'Subnets for GatherGO RDS'
+      SubnetIds:
+        - !Ref PrivateSubnet1
+        - !Ref PrivateSubnet2
+
+  GatherGoRDS:
+    Type: AWS::RDS::DBInstance
+    Properties:
+      DBInstanceIdentifier: gathergo-postgres-db
+      Engine: postgres
+      EngineVersion: '16.3'
+      DBInstanceClass: db.t4g.micro
+      AllocatedStorage: '20'
+      StorageType: gp3
+      DBName: gathergo
+      MasterUsername: postgres
+      MasterUserPassword: !Ref DbPassword
+      DBSubnetGroupName: !Ref DBSubnetGroup
+      VPCSecurityGroups:
+        - !Ref RDSSecurityGroup
+      PubliclyAccessible: false
+
+  # ==========================================
+  # 6. IAM ROLE & INSTANCE PROFILE FOR EC2
+  # ==========================================
+  EC2InstanceRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: [ec2.amazonaws.com]
+            Action: ['sts:AssumeRole']
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/AmazonS3FullAccess
+        - arn:aws:iam::aws:policy/AmazonElasticFileSystemClientReadWriteAccess
+
+  EC2InstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles:
+        - !Ref EC2InstanceRole
+
+  # ==========================================
+  # 7. AMAZON EC2 INSTANCE WITH EBS GP3 VOLUME
+  # ==========================================
+  WebServerInstance:
+    Type: AWS::EC2::Instance
+    DependsOn:
+      - AttachGateway
+      - EFSMountTarget
+      - GatherGoRDS
+    Properties:
+      InstanceType: !Ref InstanceType
+      ImageId: ami-0e86e20dae9224db8 # Canonical Ubuntu 24.04 LTS (us-east-1)
+      SubnetId: !Ref PublicSubnet
+      SecurityGroupIds:
+        - !Ref EC2SecurityGroup
+      IamInstanceProfile: !Ref EC2InstanceProfile
+      BlockDeviceMappings:
+        - DeviceName: /dev/sda1
+          Ebs:
+            VolumeSize: 30
+            VolumeType: gp3
+            DeleteOnTermination: true
+      UserData:
+        Fn::Base64: !Sub |
+          #!/bin/bash
+          export DEBIAN_FRONTEND=noninteractive
+          apt-get update -y
+          apt-get install -y git curl nginx nfs-common
+
+          # Install Node.js 22 LTS & PM2
+          curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
+          apt-get install -y nodejs
+          npm install -g pm2
+
+          # Mount Amazon EFS
+          mkdir -p /mnt/gathergo-efs
+          echo "${GatherGoEFS}.efs.${AWS::Region}.amazonaws.com:/ /mnt/gathergo-efs nfs4 nfsvers=4.1,rsize=1048576,wsize=1048576,hard,timeo=600,retrans=2,_netdev 0 0" >> /etc/fstab
+          mount -a || true
+          mkdir -p /mnt/gathergo-efs/invoices /mnt/gathergo-efs/reports /mnt/gathergo-efs/backups
+          chmod -R 777 /mnt/gathergo-efs
+
+          # Configure Nginx reverse proxy
+          cat << 'EOF' > /etc/nginx/sites-available/default
+          server {
+              listen 80 default_server;
+              root /var/www/gathergo;
+              index index.html;
+              client_max_body_size 25M;
+
+              location /api/ {
+                  proxy_pass http://127.0.0.1:3000;
+                  proxy_http_version 1.1;
+                  proxy_set_header Upgrade $http_upgrade;
+                  proxy_set_header Connection 'upgrade';
+                  proxy_set_header Host $host;
+                  proxy_cache_bypass $http_upgrade;
+              }
+
+              location / {
+                  try_files $uri $uri/ /index.html;
+              }
+          }
+          EOF
+          systemctl restart nginx
+
+          mkdir -p /var/www/gathergo
+          chown -R ubuntu:ubuntu /var/www/gathergo
+
+Outputs:
+  PublicIP:
+    Description: 'Public IP of your GatherGO Web Application'
+    Value: !GetAtt WebServerInstance.PublicIp
+  AppURL:
+    Description: 'Website URL'
+    Value: !Sub 'http://${WebServerInstance.PublicIp}'
+  S3Bucket:
+    Description: 'S3 Bucket Name'
+    Value: !Ref GatherGoS3Bucket
+  EFSId:
+    Description: 'EFS File System ID'
+    Value: !Ref GatherGoEFS
+  RDSEndpoint:
+    Description: 'RDS PostgreSQL Endpoint'
+    Value: !GetAtt GatherGoRDS.Endpoint.Address
+

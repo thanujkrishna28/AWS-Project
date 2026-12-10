@@ -1,0 +1,164 @@
+Created At: 2026-10-30T12:32:31+05:30
+Completed At: 2026-10-30T12:32:31+05:30
+Showing lines 500-660 of 737
+500:             <div class="service-img" style="background-image: url('assets/service_catering.png')"></div>
+501:             <div class="service-info">
+502:                <span class="badge" style="margin-bottom:12px;"><i class="fa-solid fa-utensils"></i> Culinary</span>
+503:               <h3>Gourmet Catering</h3>
+504:               <p>Curated culinary journeys tailored to your audience. From molecular gastronomy to authentic heritage cuisines.</p>
+505:               <ul style="text-align:left; color:#64748b; font-size:14px; margin-bottom:24px;">
+506:                 <li>✓ Michelin-trained Chefs</li>
+507:                 <li>✓ Dietary Customization</li>
+508:                 <li>✓ Mixology & Bar Staff</li>
+509:               </ul>
+510:               <button class="btn-outline w-100" onclick="openServiceModal('catering')">View Tasting Menus</button>
+511:             </div>
+512:           </div>
+513:           
+514:           <div class="glass-card service-card animate-fade-up delay-2">
+515:             <div class="service-img" style="background-image: url('assets/service_media.png')"></div>
+516:             <div class="service-info">
+517:               <span class="badge" style="margin-bottom:12px;"><i class="fa-solid fa-camera"></i> Production</span>
+518:               <h3>Cinematic Media</h3>
+519:               <p>Capture every moment with our broadcast-quality production team. Drone footage, live-streaming, and 4K editing.</p>
+520:               <ul style="text-align:left; color:#64748b; font-size:14px; margin-bottom:24px;">
+521:                 <li>✓ Multi-cam Setup</li>
+522:                 <li>✓ Same-day Edits</li>
+523:                 <li>✓ Global Live-Streaming</li>
+524:               </ul>
+525:               <button class="btn-outline w-100" onclick="openServiceModal('media')">View Portfolios</button>
+526:             </div>
+527:           </div>
+528: 
+529:         </div>
+530:       </div>
+531:     </section>
+532: 
+533: 
+534:     <!-- ========================================== -->
+535:     <!-- 6. CHECKOUT / BOOKING PAGE                 -->
+536:     <!-- ========================================== -->
+537:     <section id="view-booking" class="view-section" style="display: none;">
+538:       <div class="page-header small-header">
+539:         <div class="container animate-fade-up">
+540:           <h1>Finalize Your Reservation</h1>
+541:         </div>
+542:       </div>
+543:       
+544:       <div class="container layout-details mt-4">
+545:         <div class="details-main glass-card animate-fade-up">
+546:           <h2>1. Event Logistics</h2>
+547:           <form id="bookingForm" onsubmit="submitBooking(event)">
+548:             <input type="hidden" id="bookVenueId">
+549:             <div class="form-row">
+550:               <div class="input-group">
+551:                 <label style="font-weight:700; margin-bottom:8px; display:block;">Check-in Date & Time</label>
+552:                 <input type="datetime-local" required id="checkin">
+553:               </div>
+554:               <div class="input-group">
+555:                 <label style="font-weight:700; margin-bottom:8px; display:block;">Check-out Date & Time</label>
+556:                 <input type="datetime-local" required id="checkout">
+557:               </div>
+558:             </div>
+559:             <div class="input-group">
+560:               <label style="font-weight:700; margin-bottom:8px; display:block;">Estimated Attendee Count</label>
+561:               <input type="number" required min="1" placeholder="e.g., 500">
+562:             </div>
+563:             
+564:             <h2 class="mt-4 pt-4" style="border-top:1px solid #e2e8f0;">2. Platform Add-ons</h2>
+565:             <div class="addon-list">
+566:               <label class="addon-item">
+567:                 <input type="checkbox" id="addon-catering" value="15000" onchange="calculateTotal()">
+568:                 <div class="addon-desc">
+569:                   <strong>Platinum VIP Catering Package</strong>
+570:                   <span>Includes 5-course meal and premium bar service for all attendees.</span>
+571:                 </div>
+572:                 <span class="addon-price">+₹15,000</span>
+573:               </label>
+574:               <label class="addon-item">
+575:                 <input type="checkbox" id="addon-decor" value="8000" onchange="calculateTotal()">
+576:                 <div class="addon-desc">
+577:                   <strong>Corporate Stage & Lighting Design</strong>
+578:                   <span>Professional AV setup, LED walls, and ambient architectural lighting.</span>
+579:                 </div>
+580:                 <span class="addon-price">+₹8,000</span>
+581:               </label>
+582:             </div>
+583:             
+584:             <h2 class="mt-4 pt-4" style="border-top:1px solid #e2e8f0;">3. Final Confirmation</h2>
+585:             <button type="submit" class="btn-primary w-100 mt-4" style="font-size:18px; padding:18px;">Confirm Reservation <span id="btnTotalText">₹0</span></button>
+586:           </form>
+587:         </div>
+588:         
+589:         <aside class="details-sidebar animate-fade-up delay-1">
+590:           <div class="booking-card glass-card sticky">
+591:             <h3 style="font-size:20px; border-bottom:1px solid #e2e8f0; padding-bottom:12px; margin-bottom:20px;">Reservation Summary</h3>
+592:             <div class="summary-item mb-4">
+593:               <img id="bookImage" src="" style="width: 100%; border-radius: 12px; height: 160px; object-fit: cover;">
+594:               <h4 class="mt-3" id="bookName" style="font-size:22px;">Venue Name</h4>
+595:               <p class="text-muted" style="font-size: 14px;"><i class="fa-solid fa-location-dot"></i> <span id="bookLocation">Location</span></p>
+596:             </div>
+597:             
+598:             <div class="price-breakdown bg-secondary" style="background:#f8fafc; padding:20px; border-radius:12px;">
+599:               <div class="price-row"><span>Base Daily Rate</span><span id="val-base">₹0</span></div>
+600:               <div class="price-row" id="row-addons" style="display:none; color:#d53f8c; font-weight:600;"><span>Selected Add-ons</span><span id="val-addons">₹0</span></div>
+601:               <div class="price-row"><span>GST (18%)</span><span id="val-tax">₹0</span></div>
+602:               <hr style="border-color:#cbd5e1;">
+603:               <div class="price-row total" style="margin-top:0; padding-top:0; border:none; font-size:20px;"><span>Grand Total</span><span id="val-total">₹0</span></div>
+604:             </div>
+605:             
+606:             <div style="margin-top:24px; font-size:13px; color:#64748b;">
+607:               <p><i class="fa-solid fa-shield-check" style="color:#10b981;"></i> 100% Money Back Guarantee if cancelled within 48 hours.</p>
+608:             </div>
+609:           </div>
+610:         </aside>
+611:       </div>
+612:     </section>
+613: 
+614: 
+615:     <!-- ========================================== -->
+616:     <!-- 7. PROFILE / DASHBOARD PAGE                -->
+617:     <!-- ========================================== -->
+618:     <section id="view-profile" class="view-section" style="display: none;">
+619:       <div class="page-header">
+620:         <div class="container animate-fade-up">
+621:           <h1 id="profileNameDisplay">User Dashboard</h1>
+622:           <p>Control center for your enterprise bookings and profile settings.</p>
+623:         </div>
+624:       </div>
+625:       
+626:       <div class="container layout-sidebar mt-4">
+627:         <aside class="sidebar glass-card animate-fade-up">
+628:           <div class="profile-avatar mb-4 text-center">
+629:             <div class="avatar large mx-auto" id="profileInitial">U</div>
+630:             <h3 class="mt-3" id="profileName">User Name</h3>
+631:             <p class="text-muted" id="profileEmail">email@domain.com</p>
+632:             <span class="badge success mt-2" style="font-size:11px;">Verified Corporate Account</span>
+633:           </div>
+634:           <ul class="profile-nav" id="profileNav">
+635:             <li class="active" onclick="switchProfileTab('active', this)"><i class="fa-solid fa-ticket"></i> Active Reservations</li>
+636:             <li onclick="switchProfileTab('history', this)"><i class="fa-solid fa-clock-rotate-left"></i> Past History</li>
+637:             <li onclick="switchProfileTab('billing', this)"><i class="fa-solid fa-credit-card"></i> Billing Methods</li>
+638:             <li onclick="switchProfileTab('invoices', this)"><i class="fa-solid fa-file-invoice"></i> Invoices & Tax</li>
+639:             <li onclick="switchProfileTab('settings', this)"><i class="fa-solid fa-gear"></i> Account Settings</li>
+640:           </ul>
+641:         </aside>
+642:         
+643:         <main class="profile-content animate-fade-up delay-1">
+644:           <div class="glass-card" style="min-height:500px;">
+645:             <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:16px; margin-bottom:24px;">
+646:               <h2 id="profileContentTitle" style="margin:0;">Active Reservations</h2>
+647:               <button class="btn-outline" style="padding:8px 16px; font-size:13px;"><i class="fa-solid fa-download"></i> Download CSV</button>
+648:             </div>
+649:             
+650:             <div id="bookingListContainer">
+651:               <!-- Populated by JS -->
+652:             </div>
+653:           </div>
+654:         </main>
+655:       </div>
+656:     </section>
+657: 
+658:   </main>
+659: 
+660:   <!-- Footer -->
